@@ -154,7 +154,7 @@ a {
 }
 
 .tamil-desc {
-  margin-top: clamp(1.1rem, 2.4vh, 1.65rem);
+  margin-top: clamp(1rem, 2vh, 1.45rem);
   font-family: var(--font-ta);
   font-size: clamp(0.98rem, 1.3vw, 1.15rem);
   font-weight: 500;
@@ -163,9 +163,39 @@ a {
   max-width: 560px;
 }
 
+/* Motivational Tagline (Moved to Left Section, Single Occurrence) */
+.hero-tagline {
+  margin-top: clamp(0.9rem, 1.8vh, 1.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  background: rgba(9, 105, 255, 0.1);
+  border-left: 3px solid var(--blue);
+  border-top: 1px solid rgba(9, 105, 255, 0.28);
+  border-right: 1px solid rgba(9, 105, 255, 0.28);
+  border-bottom: 1px solid rgba(9, 105, 255, 0.28);
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.4;
+}
+
+.hero-tagline i {
+  color: var(--blue);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.hero-tagline strong {
+  color: var(--yellow);
+  font-weight: 700;
+}
+
 /* Course Cards: Grade 10 & Grade 11 */
 .course-cards {
-  margin-top: clamp(1.35rem, 2.8vh, 2rem);
+  margin-top: clamp(1.15rem, 2.3vh, 1.65rem);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
@@ -271,7 +301,7 @@ a {
 }
 
 /* ==========================================================================
-   RIGHT SECTION — BRAND IDENTITY & EDTECH VECTOR GRAPHICS (No Portrait)
+   RIGHT SECTION — BRAND IDENTITY & COMPACT EDUCATOR PROFILE
    ========================================================================== */
 .right-col {
   position: relative;
@@ -280,35 +310,35 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(0.75rem, 2vh, 1.5rem);
+  padding: clamp(0.4rem, 1.2vh, 1rem);
 }
 
 .brand-showcase {
   position: relative;
   width: 100%;
-  max-width: 500px;
-  padding: clamp(1.35rem, 2.6vh, 2rem) clamp(1.35rem, 2.4vw, 2rem);
-  border-radius: 22px;
+  max-width: 470px;
+  padding: clamp(1.15rem, 2.2vh, 1.65rem) clamp(1.25rem, 2.2vw, 1.85rem);
+  border-radius: 20px;
   background: linear-gradient(155deg, rgba(9, 105, 255, 0.13) 0%, rgba(7, 11, 20, 0.9) 58%, rgba(0, 0, 0, 0.96) 100%);
   border: 1px solid rgba(9, 105, 255, 0.36);
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.72),
-    0 0 60px rgba(9, 105, 255, 0.16),
+    0 20px 56px rgba(0, 0, 0, 0.7),
+    0 0 54px rgba(9, 105, 255, 0.15),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
 .tech-graphic {
   width: 100%;
-  max-width: 215px;
-  margin: 0 auto clamp(0.75rem, 1.5vh, 1.1rem);
+  max-width: 176px;
+  margin: 0 auto 0.65rem;
 }
 
 .tech-graphic svg {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 12px 28px rgba(9, 105, 255, 0.28));
+  filter: drop-shadow(0 10px 24px rgba(9, 105, 255, 0.25));
 }
 
 /* Brand Identity Lockup */
@@ -316,11 +346,11 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .brand-wordmark__top {
-  font-size: clamp(1.65rem, 2.9vw, 2.45rem);
+  font-size: clamp(1.45rem, 2.4vw, 2.05rem);
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -330,52 +360,40 @@ a {
 
 .brand-wordmark__highlight {
   display: inline-block;
-  padding: 0.2em 0.52em;
-  border-radius: 11px;
+  padding: 0.18em 0.5em;
+  border-radius: 10px;
   background-color: var(--blue);
   color: var(--yellow);
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.65rem, 2.75vw, 2.35rem);
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.05;
   text-transform: uppercase;
-  box-shadow: 0 12px 32px rgba(9, 105, 255, 0.5);
+  box-shadow: 0 10px 28px rgba(9, 105, 255, 0.48);
 }
 
-.brand-tagline {
-  margin-top: clamp(0.7rem, 1.4vh, 1rem);
-  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.45;
-}
-
-.brand-tagline strong {
-  color: var(--yellow);
-  font-weight: 700;
-}
-
-/* Educator Profile Inside Right Branding Card */
+/* Compact Educator Profile Inside Right Branding Card */
 .educator-card {
-  margin-top: clamp(0.95rem, 1.8vh, 1.25rem);
-  padding-top: clamp(0.95rem, 1.8vh, 1.25rem);
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
   border-top: 1px solid rgba(9, 105, 255, 0.28);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .educator-card__frame {
-  width: clamp(118px, 14vh, 148px);
-  aspect-ratio: 4 / 4.25;
-  border-radius: 16px;
+  width: 150px;
+  height: 180px;
+  max-width: 100%;
+  border-radius: 14px;
   overflow: hidden;
-  border: 2px solid rgba(9, 105, 255, 0.75);
+  border: 2px solid rgba(9, 105, 255, 0.78);
   background: #060C18;
   box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.6),
-    0 0 0 4px rgba(9, 105, 255, 0.14);
+    0 10px 24px rgba(0, 0, 0, 0.58),
+    0 0 0 3px rgba(9, 105, 255, 0.14);
   flex-shrink: 0;
 }
 
@@ -384,18 +402,18 @@ a {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 16%;
+  object-position: center 15%;
 }
 
 .educator-card__info {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.22rem;
 }
 
 .educator-card__name {
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--white);
@@ -406,46 +424,46 @@ a {
   display: inline-flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.42rem;
-  font-size: 0.78rem;
+  gap: 0.4rem;
+  font-size: 0.76rem;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.74);
-  line-height: 1.4;
-  max-width: 340px;
+  line-height: 1.38;
+  max-width: 330px;
 }
 
 .educator-card__degree i {
   color: var(--blue);
-  font-size: 0.85rem;
-  margin-top: 0.18rem;
+  font-size: 0.82rem;
+  margin-top: 0.16rem;
   flex-shrink: 0;
 }
 
 .educator-card__university {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.62);
   letter-spacing: 0.015em;
 }
 
 .educator-card__phone {
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.36rem 0.9rem;
+  gap: 0.42rem;
+  padding: 0.32rem 0.85rem;
   border-radius: 999px;
   background: rgba(9, 105, 255, 0.14);
   border: 1px solid rgba(9, 105, 255, 0.55);
   color: var(--yellow);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
 }
 
 .educator-card__phone i {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--yellow);
 }
 
@@ -457,11 +475,11 @@ a {
 
 /* Educational Tech Symbol Pills */
 .tech-badges {
-  margin-top: clamp(0.85rem, 1.6vh, 1.15rem);
+  margin-top: 0.85rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .tech-badge {
@@ -644,6 +662,11 @@ a {
 
   .right-col {
     padding: 0;
+  }
+
+  .educator-card__frame {
+    width: 130px;
+    height: 156px;
   }
 
   /* Compact Mobile-Friendly Adaptation of the Blue Branding Strip */
