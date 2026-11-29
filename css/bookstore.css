@@ -957,9 +957,15 @@
     --iwa-fab-right: 16px;
   }
 
+  .page-shell {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
   .iwa-fab-wrap {
-    right: var(--iwa-fab-right);
-    bottom: 84px;
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 900;
   }
 
   .site-footer {
