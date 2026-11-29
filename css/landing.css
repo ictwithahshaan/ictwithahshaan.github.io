@@ -300,7 +300,7 @@ a {
 }
 
 /* ==========================================================================
-   RIGHT SECTION — COMPACT EDUCATOR PROFILE CARD
+   RIGHT SECTION — EDUCATOR PROFILE CARD
    ========================================================================== */
 .right-col {
   position: relative;
@@ -309,43 +309,43 @@ a {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(0.5rem, 1.5vh, 1rem);
+  padding: clamp(0.4rem, 1.2vh, 0.85rem);
 }
 
 .brand-showcase {
   position: relative;
   width: 100%;
-  max-width: 390px;
-  padding: clamp(1.25rem, 2.2vh, 1.6rem) clamp(1.25rem, 2.1vw, 1.75rem);
-  border-radius: 20px;
-  background: linear-gradient(155deg, rgba(9, 105, 255, 0.13) 0%, rgba(7, 11, 20, 0.9) 58%, rgba(0, 0, 0, 0.96) 100%);
-  border: 1px solid rgba(9, 105, 255, 0.36);
+  max-width: 850px;
+  padding: clamp(1.65rem, 3vh, 2.25rem) clamp(1.65rem, 2.8vw, 2.5rem);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(9, 105, 255, 0.14) 0%, rgba(7, 11, 20, 0.92) 58%, rgba(0, 0, 0, 0.96) 100%);
+  border: 1.5px solid rgba(9, 105, 255, 0.42);
   box-shadow:
-    0 20px 56px rgba(0, 0, 0, 0.7),
-    0 0 54px rgba(9, 105, 255, 0.15),
+    0 22px 60px rgba(0, 0, 0, 0.72),
+    0 0 60px rgba(9, 105, 255, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
-/* Compact Educator Profile Inside Right Card */
+/* Educator Profile Inside Right Card */
 .educator-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.9rem;
 }
 
 .educator-card__frame {
-  width: 175px;
-  height: 205px;
+  width: 195px;
+  height: 225px;
   max-width: 100%;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  border: 2px solid rgba(9, 105, 255, 0.78);
+  border: 2px solid rgba(9, 105, 255, 0.82);
   background: #060C18;
   box-shadow:
-    0 10px 24px rgba(0, 0, 0, 0.58),
-    0 0 0 3px rgba(9, 105, 255, 0.14);
+    0 12px 28px rgba(0, 0, 0, 0.6),
+    0 0 0 4px rgba(9, 105, 255, 0.15);
   flex-shrink: 0;
 }
 
@@ -361,13 +361,13 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
+  gap: 0.32rem;
   width: 100%;
 }
 
 .educator-card__name {
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-size: clamp(1.28rem, 1.55vw, 1.48rem);
+  font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--white);
   line-height: 1.2;
@@ -377,76 +377,68 @@ a {
   display: inline-flex;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.4rem;
-  font-size: 0.78rem;
+  gap: 0.45rem;
+  font-size: clamp(0.86rem, 1vw, 0.95rem);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.76);
-  line-height: 1.4;
-  max-width: 310px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.45;
+  max-width: 420px;
 }
 
 .educator-card__degree i {
   color: var(--blue);
-  font-size: 0.82rem;
-  margin-top: 0.18rem;
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
   flex-shrink: 0;
 }
 
 .educator-card__university {
-  font-size: 0.76rem;
+  font-size: clamp(0.82rem, 0.95vw, 0.9rem);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(255, 255, 255, 0.68);
   letter-spacing: 0.015em;
 }
 
 .educator-card__phone {
-  margin-top: 0.28rem;
+  margin-top: 0.45rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.34rem 0.92rem;
+  gap: 0.5rem;
+  padding: 0.5rem 1.25rem;
   border-radius: 999px;
-  background: rgba(9, 105, 255, 0.14);
-  border: 1px solid rgba(9, 105, 255, 0.55);
+  background: rgba(9, 105, 255, 0.16);
+  border: 1.5px solid rgba(9, 105, 255, 0.62);
   color: var(--yellow);
-  font-size: 0.82rem;
+  font-size: clamp(0.88rem, 1.02vw, 0.96rem);
   font-weight: 700;
   letter-spacing: 0.03em;
-  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  box-shadow: 0 6px 18px rgba(9, 105, 255, 0.18);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 .educator-card__phone i {
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   color: var(--yellow);
 }
 
 .educator-card__phone:hover {
-  background: rgba(9, 105, 255, 0.28);
+  background: rgba(9, 105, 255, 0.3);
   border-color: var(--blue);
-  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(9, 105, 255, 0.32);
+  transform: translateY(-2px);
 }
 
 /* Main Tagline Directly Below Phone Number (Single Occurrence) */
 .educator-card__tagline {
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
   width: 100%;
-  border-top: 1px solid rgba(9, 105, 255, 0.26);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.42rem;
-  font-size: 0.78rem;
+  border-top: 1px solid rgba(9, 105, 255, 0.28);
+  font-size: clamp(0.86rem, 1vw, 0.94rem);
   font-weight: 500;
   color: var(--white);
-  line-height: 1.4;
+  line-height: 1.45;
   text-align: center;
-}
-
-.educator-card__tagline i {
-  color: var(--blue);
-  font-size: 0.82rem;
-  flex-shrink: 0;
 }
 
 .educator-card__tagline strong {
@@ -576,7 +568,7 @@ a {
   }
 
   .brand-showcase {
-    max-width: 540px;
+    max-width: 580px;
   }
 }
 
@@ -620,9 +612,14 @@ a {
     padding: 0;
   }
 
+  .brand-showcase {
+    max-width: 100%;
+    padding: 1.45rem 1.25rem;
+  }
+
   .educator-card__frame {
-    width: 148px;
-    height: 174px;
+    width: 156px;
+    height: 180px;
   }
 
   /* Compact Mobile-Friendly Adaptation of the Blue Branding Strip */
