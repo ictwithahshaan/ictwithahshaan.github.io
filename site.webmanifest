@@ -1,6 +1,6 @@
 {
-  "name": "ICT With Ahshaan — IWA Digital Academy",
-  "short_name": "IWA Academy",
+  "name": "ICT With Ahshaan",
+  "short_name": "IWA",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
@@ -13,7 +13,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#092B63",
-  "background_color": "#FFFFFF",
+  "theme_color": "#000000",
+  "background_color": "#000000",
   "display": "standalone"
 }
