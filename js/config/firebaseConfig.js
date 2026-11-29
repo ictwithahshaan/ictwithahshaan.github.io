@@ -22,12 +22,13 @@ const REQUIRED_KEYS = [
  * from Firebase Console -> Project Settings -> General -> Your apps.
  */
 export const FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: '',
+  apiKey: 'AIzaSyCmNG8FfHi9IamjY9Rs-0Js2UFMMv4Db1g',
+  authDomain: 'iwa-digital-academy.firebaseapp.com',
+  projectId: 'iwa-digital-academy',
+  storageBucket: 'iwa-digital-academy.firebasestorage.app',
+  messagingSenderId: '290554490111',
+  appId: '1:290554490111:web:3b0eb5e77a8fb807daf0ca',
+  measurementId: 'G-BPV0P967S7',
 };
 
 /**

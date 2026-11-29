@@ -227,6 +227,62 @@ async function fetchUserProfile(bundle, uid) {
   return snap.exists() ? snap.data() : null;
 }
 
+async function syncFirebaseUserState(bundle, firebaseUser) {
+  if (!firebaseUser) {
+    setState({
+      status: 'guest',
+      configured: true,
+      user: null,
+      profile: null,
+      profileComplete: false,
+      role: 'guest',
+      isAdmin: false,
+      error: null,
+    });
+    return state;
+  }
+
+  const userSummary = {
+    uid: firebaseUser.uid,
+    email: firebaseUser.email || '',
+    displayName: firebaseUser.displayName || '',
+    photoURL: firebaseUser.photoURL || null,
+    providerId: firebaseUser.providerData?.[0]?.providerId || 'password',
+  };
+
+  try {
+    const [profile, isAdmin] = await Promise.all([
+      fetchUserProfile(bundle, firebaseUser.uid),
+      resolveAdminPrivileges(bundle, firebaseUser),
+    ]);
+
+    const complete = isProfileComplete(profile);
+    setState({
+      status: 'authenticated',
+      configured: true,
+      user: userSummary,
+      profile,
+      profileComplete: complete,
+      role: isAdmin ? 'admin' : 'student',
+      isAdmin,
+      error: null,
+    });
+  } catch (err) {
+    setState({
+      status: 'authenticated',
+      configured: true,
+      user: userSummary,
+      profile: null,
+      profileComplete: false,
+      role: 'student',
+      isAdmin: false,
+      error: formatAuthError(err),
+    });
+  }
+
+  return state;
+}
+
 export async function initAuth() {
   if (initialized) return authReadyPromise;
   initialized = true;
@@ -251,69 +307,10 @@ export async function initAuth() {
   let firstResolved = false;
 
   onAuthStateChanged(bundle.auth, async (firebaseUser) => {
-    if (!firebaseUser) {
-      setState({
-        status: 'guest',
-        configured: true,
-        user: null,
-        profile: null,
-        profileComplete: false,
-        role: 'guest',
-        isAdmin: false,
-        error: null,
-      });
-      if (!firstResolved) {
-        firstResolved = true;
-        authReadyResolve(state);
-      }
-      return;
-    }
-
-    try {
-      const [profile, isAdmin] = await Promise.all([
-        fetchUserProfile(bundle, firebaseUser.uid),
-        resolveAdminPrivileges(bundle, firebaseUser),
-      ]);
-
-      const complete = isProfileComplete(profile);
-      setState({
-        status: 'authenticated',
-        configured: true,
-        user: {
-          uid: firebaseUser.uid,
-          email: firebaseUser.email || '',
-          displayName: firebaseUser.displayName || '',
-          photoURL: firebaseUser.photoURL || null,
-          providerId: firebaseUser.providerData?.[0]?.providerId || 'password',
-        },
-        profile,
-        profileComplete: complete,
-        role: isAdmin ? 'admin' : 'student',
-        isAdmin,
-        error: null,
-      });
-    } catch (err) {
-      setState({
-        status: 'authenticated',
-        configured: true,
-        user: {
-          uid: firebaseUser.uid,
-          email: firebaseUser.email || '',
-          displayName: firebaseUser.displayName || '',
-          photoURL: firebaseUser.photoURL || null,
-          providerId: firebaseUser.providerData?.[0]?.providerId || 'password',
-        },
-        profile: null,
-        profileComplete: false,
-        role: 'student',
-        isAdmin: false,
-        error: formatAuthError(err),
-      });
-    } finally {
-      if (!firstResolved) {
-        firstResolved = true;
-        authReadyResolve(state);
-      }
+    await syncFirebaseUserState(bundle, firebaseUser);
+    if (!firstResolved) {
+      firstResolved = true;
+      authReadyResolve(state);
     }
   });
 
@@ -336,6 +333,7 @@ export async function signInWithGoogle() {
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   const cred = await signInWithPopup(bundle.auth, provider);
+  await syncFirebaseUserState(bundle, cred.user);
   return cred.user;
 }
 
@@ -343,6 +341,7 @@ export async function signInWithEmail(email, password) {
   const bundle = await requireReadyBundle();
   const { signInWithEmailAndPassword } = bundle.authMod;
   const cred = await signInWithEmailAndPassword(bundle.auth, email.trim(), password);
+  await syncFirebaseUserState(bundle, cred.user);
   return cred.user;
 }
 
@@ -350,6 +349,7 @@ export async function signUpWithEmail(email, password) {
   const bundle = await requireReadyBundle();
   const { createUserWithEmailAndPassword } = bundle.authMod;
   const cred = await createUserWithEmailAndPassword(bundle.auth, email.trim(), password);
+  await syncFirebaseUserState(bundle, cred.user);
   return cred.user;
 }
 

@@ -189,8 +189,7 @@ export function bindLoginPageEvents(container, { nextPath = null } = {}) {
     try {
       await signInWithGoogle();
       showToast('Signed in with Google successfully.', 'success');
-      // Auth listener updates profileComplete; wait one tick before routing
-      setTimeout(() => navigateAfterAuth(nextPath), 150);
+      navigateAfterAuth(nextPath);
     } catch (err) {
       showError(formatAuthError(err));
       googleBtn.disabled = false;
@@ -221,7 +220,7 @@ export function bindLoginPageEvents(container, { nextPath = null } = {}) {
     try {
       await signInWithEmail(email, password);
       showToast('Welcome back to IWA Digital Academy!', 'success');
-      setTimeout(() => navigateAfterAuth(nextPath), 150);
+      navigateAfterAuth(nextPath);
     } catch (err) {
       showError(formatAuthError(err));
       submitBtn.disabled = false;
@@ -324,7 +323,7 @@ export function bindSignUpPageEvents(container) {
     try {
       await signInWithGoogle();
       showToast('Google account connected!', 'success');
-      setTimeout(() => navigateAfterAuth(), 150);
+      navigateAfterAuth();
     } catch (err) {
       showError(formatAuthError(err));
       googleBtn.disabled = false;
@@ -360,9 +359,7 @@ export function bindSignUpPageEvents(container) {
     try {
       await signUpWithEmail(email, password);
       showToast('Account created! Please complete your student profile.', 'success');
-      setTimeout(() => {
-        window.location.hash = '#/complete-profile';
-      }, 150);
+      window.location.hash = '#/complete-profile';
     } catch (err) {
       showError(formatAuthError(err));
       submitBtn.disabled = false;
