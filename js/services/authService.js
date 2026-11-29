@@ -215,7 +215,7 @@ async function resolveAdminPrivileges(bundle, user) {
   try {
     const { doc, getDoc } = bundle.firestoreMod;
     const adminSnap = await getDoc(doc(bundle.db, 'admins', user.uid));
-    return adminSnap.exists();
+    return adminSnap.exists() && adminSnap.data()?.active === true;
   } catch {
     return false;
   }

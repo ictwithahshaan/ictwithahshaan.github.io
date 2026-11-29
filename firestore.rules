@@ -1,14 +1,18 @@
 rules_version = '2';
 
 /**
- * IWA Digital Academy — Production Firestore Security Rules
+ * IWA Digital Academy — Hardened Production Firestore Security Rules
  *
  * Security Guarantees:
- * 1. Students can NEVER assign themselves `role: "admin"` on create or elevate `role` on update.
- * 2. Admin status is strictly verified via Firebase Auth Custom Claim (`admin == true`)
- *    OR server-only `admins/{uid}` allowlist (which clients can never write to).
- * 3. Public users can only read published educational content.
- * 4. Students can only read/write their own profile and private learning progress.
+ * 1. Admin access requires Firebase Auth custom claim (`admin == true`) OR a server-managed
+ *    `admins/{uid}` document with `active == true` (clients can never write to `admins`).
+ * 2. Students can NEVER assign themselves `role: "admin"` on create or modify `uid`, `role`,
+ *    `email`, or `createdAt` on update.
+ * 3. Server timestamps (`request.time`) are enforced for `createdAt` and `updatedAt`.
+ * 4. Only published educational content (`published == true`) is readable publicly (including books).
+ * 5. Direct Firestore book orders require an authenticated student and validate ownership,
+ *    quantities, prices, and arithmetic totals. Guest orders continue via WhatsApp.
+ * 6. Default deny on all unmatched paths.
  */
 
 service cloud.firestore {
@@ -24,13 +28,21 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == uid;
     }
 
-    // Verified admin check: Auth custom claim OR server-managed admins/{uid} doc.
-    // Never trusts client-writable fields!
+    // Safe admin check: never throws if `admin` claim is absent, and requires `active == true`.
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.token.admin == true ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        request.auth.token.get('admin', false) == true ||
+        (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('active', false) == true
+        )
       );
+    }
+
+    function isPublished() {
+      return resource != null
+        && 'published' in resource.data
+        && resource.data.published == true;
     }
 
     function isValidString(val, minLen, maxLen) {
@@ -41,38 +53,191 @@ service cloud.firestore {
       return grade == 'Grade 10' || grade == 'Grade 11';
     }
 
+    function isValidGradeNumber(grade) {
+      return grade is int && (grade == 10 || grade == 11);
+    }
+
+    function isValidPhotoUrl(d) {
+      return !('photoURL' in d)
+        || d.photoURL == null
+        || isValidString(d.photoURL, 1, 500);
+    }
+
+    function matchesAuthEmail(email) {
+      let tokenEmail = request.auth.token.get('email', '');
+      return tokenEmail == '' || email.lower() == tokenEmail.lower();
+    }
+
+    /* ---------- Student Profile Validators (Matches authService.js & dashboard.js) ---------- */
+
+    function studentProfileKeysOnly(d) {
+      return d.keys().hasOnly([
+        'uid',
+        'firstName',
+        'lastName',
+        'email',
+        'grade',
+        'school',
+        'city',
+        'photoURL',
+        'role',
+        'createdAt',
+        'updatedAt'
+      ]);
+    }
+
     function isValidStudentCreate(uid) {
       let d = request.resource.data;
-      return d.uid == uid
+      return studentProfileKeysOnly(d)
+        && d.uid == uid
         && d.role == 'student'
         && isValidString(d.firstName, 1, 60)
         && isValidString(d.lastName, 1, 60)
         && isValidString(d.email, 3, 150)
+        && matchesAuthEmail(d.email)
         && isValidGrade(d.grade)
         && isValidString(d.school, 2, 120)
         && isValidString(d.city, 2, 80)
-        && (!('photoURL' in d) || d.photoURL == null || d.photoURL is string);
+        && isValidPhotoUrl(d)
+        && d.createdAt == request.time
+        && d.updatedAt == request.time;
     }
 
     function isValidStudentUpdate(uid) {
       let d = request.resource.data;
       let existing = resource.data;
-      // Strictly forbid changing uid or role!
-      return d.uid == existing.uid
+      return studentProfileKeysOnly(d)
+        // Immutable identity, role, email, and creation timestamp
+        && d.uid == existing.uid
         && d.uid == uid
         && d.role == existing.role
         && d.role == 'student'
+        && d.email == existing.email
+        && d.createdAt == existing.createdAt
+        && d.updatedAt == request.time
+        // Editable profile fields
         && isValidString(d.firstName, 1, 60)
         && isValidString(d.lastName, 1, 60)
-        && isValidString(d.email, 3, 150)
         && isValidGrade(d.grade)
         && isValidString(d.school, 2, 120)
         && isValidString(d.city, 2, 80)
-        && (!('photoURL' in d) || d.photoURL == null || d.photoURL is string);
+        && isValidPhotoUrl(d);
+    }
+
+    /* ---------- Student Progress Validators (Aligned with Planned Phase 04 LMS Schema) ---------- */
+
+    function isValidLessonProgress(lessonId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'lessonId',
+          'grade',
+          'unitId',
+          'completed',
+          'lastWatchedAt',
+          'progressPercentage',
+          'lastPositionSeconds',
+          'updatedAt'
+        ])
+        && (!('lessonId' in d) || d.lessonId == lessonId)
+        && (!('grade' in d) || isValidGradeNumber(d.grade))
+        && (!('unitId' in d) || isValidString(d.unitId, 1, 40))
+        && d.completed is bool
+        && d.progressPercentage is number
+        && d.progressPercentage >= 0
+        && d.progressPercentage <= 100
+        && d.lastPositionSeconds is number
+        && d.lastPositionSeconds >= 0
+        && d.lastPositionSeconds <= 86400
+        && d.lastWatchedAt == request.time
+        && (!('updatedAt' in d) || d.updatedAt == request.time);
+    }
+
+    function isValidDownloadRecord(docId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'docId',
+          'resourceType',
+          'grade',
+          'unitId',
+          'downloadedAt'
+        ])
+        && (!('docId' in d) || d.docId == docId)
+        && d.resourceType in ['tutorial', 'pastPaper', 'lessonNote']
+        && (!('grade' in d) || isValidGradeNumber(d.grade))
+        && (!('unitId' in d) || isValidString(d.unitId, 1, 40))
+        && d.downloadedAt == request.time;
+    }
+
+    function isValidUnitProgress(unitId) {
+      let d = request.resource.data;
+      return d.keys().hasOnly([
+          'unitId',
+          'grade',
+          'completed',
+          'completedLessonsCount',
+          'updatedAt'
+        ])
+        && (!('unitId' in d) || d.unitId == unitId)
+        && isValidGradeNumber(d.grade)
+        && d.completed is bool
+        && d.completedLessonsCount is int
+        && d.completedLessonsCount >= 0
+        && d.completedLessonsCount <= 200
+        && d.updatedAt == request.time;
+    }
+
+    function isValidProgressSummary(uid) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'lastLessonId', 'updatedAt'])
+        && d.uid == uid
+        && (!('lastLessonId' in d) || d.lastLessonId == null || isValidString(d.lastLessonId, 1, 100))
+        && d.updatedAt == request.time;
+    }
+
+    /* ---------- Book Order Validator (Authenticated Students Only) ---------- */
+
+    function isValidOrderCreate() {
+      let d = request.resource.data;
+      return isSignedIn()
+        && d.keys().hasOnly([
+          'uid',
+          'bookId',
+          'bookName',
+          'grade',
+          'customerName',
+          'contactNumber',
+          'deliveryAddress',
+          'city',
+          'quantity',
+          'unitPriceLkr',
+          'totalPriceLkr',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && d.uid == request.auth.uid
+        && d.status == 'Pending'
+        && isValidString(d.bookId, 1, 80)
+        && isValidString(d.bookName, 2, 150)
+        && isValidGrade(d.grade)
+        && isValidString(d.customerName, 2, 100)
+        && isValidString(d.contactNumber, 9, 20)
+        && isValidString(d.deliveryAddress, 5, 250)
+        && isValidString(d.city, 2, 80)
+        && d.quantity is int
+        && d.quantity >= 1
+        && d.quantity <= 20
+        && d.unitPriceLkr is number
+        && d.unitPriceLkr > 0
+        && d.unitPriceLkr <= 100000
+        && d.totalPriceLkr is number
+        && d.totalPriceLkr == d.unitPriceLkr * d.quantity
+        && d.createdAt == request.time
+        && d.updatedAt == request.time;
     }
 
     /* ---------- Server-Managed Admin Allowlist ---------- */
-    // Add authorized admin UIDs ONLY via Firebase Console or Firebase Admin SDK.
+    // Manage ONLY via Firebase Console or Admin SDK: admins/{uid} = { active: true }
     match /admins/{uid} {
       allow read: if isOwner(uid) || isAdmin();
       allow write: if false;
@@ -87,60 +252,76 @@ service cloud.firestore {
     }
 
     /* ---------- Private Student Learning Progress ---------- */
-    match /studentProgress/{uid}/{subcollection}/{docId} {
+    match /studentProgress/{uid} {
       allow read: if isOwner(uid) || isAdmin();
-      allow create, update: if isOwner(uid)
-        && (subcollection == 'lessons' || subcollection == 'downloads' || subcollection == 'units');
+      allow create, update: if isOwner(uid) && isValidProgressSummary(uid);
       allow delete: if isAdmin();
+
+      match /lessons/{lessonId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create, update: if isOwner(uid) && isValidLessonProgress(lessonId);
+        allow delete: if isAdmin();
+      }
+
+      match /downloads/{docId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create, update: if isOwner(uid) && isValidDownloadRecord(docId);
+        allow delete: if isAdmin();
+      }
+
+      match /units/{unitId} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow create, update: if isOwner(uid) && isValidUnitProgress(unitId);
+        allow delete: if isAdmin();
+      }
     }
 
-    /* ---------- Public Educational Content (Admin-Managed) ---------- */
+    /* ---------- Public Educational Content (Published Only; Admin-Managed) ---------- */
     match /courses/{courseId} {
-      allow read: if resource.data.published == true || isAdmin();
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
     match /units/{unitId} {
-      allow read: if resource.data.published == true || isAdmin();
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
     match /lessons/{lessonId} {
-      allow read: if resource.data.published == true || isAdmin();
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
     match /tutorials/{tutorialId} {
-      allow read: if resource.data.published == true || isAdmin();
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
     match /pastPapers/{paperId} {
-      allow read: if resource.data.published == true || isAdmin();
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
     match /books/{bookId} {
-      allow read: if true;
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
     match /announcements/{announcementId} {
-      allow read: if resource.data.published == true || isAdmin();
+      allow read: if isPublished() || isAdmin();
       allow write: if isAdmin();
     }
 
-    /* ---------- Book Orders ---------- */
+    /* ---------- Book Orders (Authenticated Students Only; Guest Orders Use WhatsApp) ---------- */
     match /orders/{orderId} {
-      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
-      allow create: if request.resource.data.status == 'Pending'
-        && isValidString(request.resource.data.customerName, 2, 100)
-        && isValidString(request.resource.data.contactNumber, 9, 20)
-        && isValidString(request.resource.data.bookName, 2, 150)
-        && request.resource.data.quantity is int
-        && request.resource.data.quantity >= 1
-        && request.resource.data.quantity <= 20
-        && (!('uid' in request.resource.data) || (isSignedIn() && request.resource.data.uid == request.auth.uid));
+      allow read: if isAdmin()
+        || (
+          isSignedIn()
+          && resource != null
+          && 'uid' in resource.data
+          && resource.data.uid == request.auth.uid
+        );
+      allow create: if isValidOrderCreate();
       allow update, delete: if isAdmin();
     }
 

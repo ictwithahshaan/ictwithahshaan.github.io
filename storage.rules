@@ -1,28 +1,49 @@
 rules_version = '2';
 
 /**
- * IWA Digital Academy — Firebase Storage Security Rules
+ * IWA Digital Academy — Hardened Firebase Storage Security Rules
+ *
+ * Security Guarantees:
+ * 1. Consistent admin verification with firestore.rules:
+ *    Firebase Auth custom claim (`admin == true`) OR Firestore `admins/{uid}` with `active == true`.
+ * 2. Book cover uploads restricted to admins only, max 5 MB, strict image MIME allowlist
+ *    (JPEG, PNG, WebP — blocks SVG script injection).
+ * 3. Default deny on all unmatched paths.
  */
 
 service firebase.storage {
   match /b/{bucket}/o {
+
     function isSignedIn() {
       return request.auth != null;
     }
 
     function isAdmin() {
-      return isSignedIn() && request.auth.token.admin == true;
+      return isSignedIn() && (
+        request.auth.token.get('admin', false) == true ||
+        (
+          firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid)) &&
+          firestore.get(/databases/(default)/documents/admins/$(request.auth.uid)).data.get('active', false) == true
+        )
+      );
     }
 
-    // Book covers & public educational assets (public read, admin-only write)
-    match /books/{allPaths=**} {
-      allow read: if true;
-      allow write: if isAdmin()
+    function isAllowedBookCoverUpload() {
+      return request.resource != null
+        && request.resource.size > 0
         && request.resource.size < 5 * 1024 * 1024
-        && request.resource.contentType.matches('image/.*');
+        && request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
     }
 
-    // Default deny for everything else
+    // Book cover images (public direct fetch, admin-only listing and writes)
+    match /books/{allPaths=**} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isAllowedBookCoverUpload();
+      allow delete: if isAdmin();
+    }
+
+    // Default deny for all other paths
     match /{allPaths=**} {
       allow read, write: if false;
     }
