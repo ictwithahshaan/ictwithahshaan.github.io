@@ -353,12 +353,13 @@ a {
 
 .brand-showcase {
   position: relative;
-  width: 100%;
-  max-width: 850px;
-  padding: clamp(1.4rem, 2.5vh, 1.95rem) clamp(1.65rem, 2.8vw, 2.5rem);
+  width: 91%;
+  max-width: 495px;
+  margin-inline: auto;
+  padding: clamp(1.4rem, 2.5vh, 1.95rem) clamp(1.5rem, 2.4vw, 2.25rem);
   border-radius: 22px;
   background: linear-gradient(155deg, rgba(30, 136, 249, 0.14) 0%, rgba(7, 11, 20, 0.92) 58%, rgba(0, 0, 0, 0.96) 100%);
-  border: 1.5px solid rgba(30, 136, 249, 0.42);
+  border: 1px solid rgba(30, 136, 249, 0.55);
   box-shadow:
     0 22px 60px rgba(0, 0, 0, 0.72),
     0 0 60px rgba(30, 136, 249, 0.18),
@@ -639,7 +640,8 @@ a {
   }
 
   .brand-showcase {
-    max-width: 580px;
+    width: 91%;
+    max-width: 525px;
   }
 }
 
@@ -701,6 +703,7 @@ a {
   }
 
   .brand-showcase {
+    width: 100%;
     max-width: 100%;
     padding: 1.5rem 1.25rem;
   }
