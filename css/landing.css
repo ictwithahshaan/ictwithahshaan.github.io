@@ -375,9 +375,10 @@ a {
 }
 
 .educator-card__frame {
-  width: 215px;
-  height: 248px;
+  width: 244px;
+  height: 280px;
   max-width: 100%;
+  aspect-ratio: 244 / 280;
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid rgba(30, 136, 249, 0.82);
@@ -401,7 +402,7 @@ a {
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center 20%;
 }
 
 .educator-card__info {
@@ -705,8 +706,8 @@ a {
   }
 
   .educator-card__frame {
-    width: 172px;
-    height: 198px;
+    width: 196px;
+    height: 225px;
   }
 
   /* Compact Mobile-Friendly Adaptation of the Blue Branding Strip */
