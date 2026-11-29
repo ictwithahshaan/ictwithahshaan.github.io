@@ -386,11 +386,12 @@ export function initIwaBookStore() {
 
   function renderCoverMarkup(book, fullSpread = false) {
     if (book.coverImage) {
+      const descriptiveAlt = `${book.name} (${book.medium}, ${book.units}) — iWA ICT With Ahshaan`;
       if (fullSpread) {
         return `
           <img
             src="${escapeHtml(book.coverImage)}"
-            alt="${escapeHtml(book.name)} full cover"
+            alt="${escapeHtml(descriptiveAlt)} full cover"
             class="iwa-book-detail__img"
             loading="lazy"
           />
@@ -401,7 +402,7 @@ export function initIwaBookStore() {
         <div class="iwa-book-cover${spreadClass}">
           <img
             src="${escapeHtml(book.coverImage)}"
-            alt="${escapeHtml(book.name)} front cover"
+            alt="${escapeHtml(descriptiveAlt)} front cover"
             class="iwa-book-item__img"
             loading="lazy"
           />
