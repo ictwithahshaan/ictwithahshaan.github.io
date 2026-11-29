@@ -4,17 +4,56 @@
    ========================================================================== */
 
 /* ---------- Floating Action Button (Left of Vertical Blue Branding Strip) ---------- */
+:root {
+  --iwa-fab-size: 56px;
+  --iwa-fab-right: 22px;
+}
+
 .iwa-fab-wrap {
   position: fixed;
-  right: calc(var(--strip-width, 120px) + 22px);
-  bottom: 24px;
+  right: calc(var(--strip-width, 120px) + var(--iwa-fab-right));
+  /* Vertically center the circular button precisely on the horizontal blue footer divider */
+  bottom: calc(clamp(1.25rem, 2.5vh, 1.85rem) + 1.15rem + 40px - (var(--iwa-fab-size) / 2));
   z-index: 900;
+}
+
+/* Connect the horizontal blue footer divider cleanly to the 9 o'clock outer edge of the button */
+.site-footer {
+  position: relative;
+  border-top: none;
+  padding-right: max(
+    0px,
+    calc(
+      var(--iwa-fab-size) + var(--iwa-fab-right) + 14px -
+      max(
+        clamp(1.5rem, 4.5vw, 4.25rem),
+        (100vw - var(--strip-width, 120px) - 1260px) / 2
+      )
+    )
+  );
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: -0.5px;
+  left: 0;
+  right: calc(
+    var(--iwa-fab-size) + var(--iwa-fab-right) -
+    max(
+      clamp(1.5rem, 4.5vw, 4.25rem),
+      (100vw - var(--strip-width, 120px) - 1260px) / 2
+    )
+  );
+  height: 1px;
+  background: rgba(30, 136, 249, 0.55);
+  pointer-events: none;
 }
 
 .iwa-fab {
   position: relative;
-  width: 56px;
-  height: 56px;
+  width: var(--iwa-fab-size);
+  height: var(--iwa-fab-size);
   border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.22);
   background-color: #1E88F9;
@@ -907,21 +946,28 @@
 
 /* ---------- Responsive (Tablet & Mobile Bottom-Sheet) ---------- */
 @media (max-width: 1040px) {
-  .iwa-fab-wrap {
-    right: calc(var(--strip-width, 100px) + 16px);
-    bottom: 20px;
+  :root {
+    --iwa-fab-right: 16px;
   }
 }
 
 @media (max-width: 768px) {
+  :root {
+    --iwa-fab-size: 52px;
+    --iwa-fab-right: 16px;
+  }
+
   .iwa-fab-wrap {
-    right: 16px;
+    right: var(--iwa-fab-right);
     bottom: 84px;
   }
 
-  .iwa-fab {
-    width: 52px;
-    height: 52px;
+  .site-footer {
+    padding-right: 0;
+  }
+
+  .site-footer::before {
+    right: 0;
   }
 
   .iwa-fab__tooltip {
