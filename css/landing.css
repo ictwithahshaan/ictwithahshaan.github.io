@@ -552,7 +552,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem 0;
+  padding: 0.45rem 0;
   margin: 0;
   z-index: 2;
   overflow: hidden;
@@ -561,12 +561,12 @@ a {
 .vertical-strip__handle {
   display: block;
   writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  transform: translateX(0.06em) rotate(180deg);
   font-family: var(--font-en);
-  font-size: clamp(2.85rem, 9.8vh, 7.8rem);
-  font-size: clamp(2.85rem, 9.8dvh, 7.8rem);
-  font-weight: 800;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.2rem, 11.4vh, 10.5rem);
+  font-size: clamp(2.2rem, 11.4dvh, 10.5rem);
+  font-weight: 900;
+  letter-spacing: -0.018em;
   text-transform: lowercase;
   white-space: nowrap;
   line-height: 1;
@@ -651,8 +651,8 @@ a {
   }
 
   .vertical-strip__handle {
-    font-size: clamp(2.5rem, 8.6vh, 5.2rem);
-    font-size: clamp(2.5rem, 8.6dvh, 5.2rem);
+    font-size: clamp(2.2rem, 10.8vh, 9rem);
+    font-size: clamp(2.2rem, 10.8dvh, 9rem);
   }
 
   .hero-grid {
