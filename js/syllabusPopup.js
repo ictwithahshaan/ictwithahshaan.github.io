@@ -11,15 +11,15 @@ export const GRADE_SYLLABUS_DATA = {
     subtitle: 'Explore All 09 Learning Units',
     unitCountLabel: '09 UNITS',
     units: [
-      'Data & Communication Technology',
-      'Computer Basics',
-      'Data Representation',
-      'Logic Gates',
-      'Operating Systems',
-      'MS Word',
-      'MS Excel',
-      'PowerPoint',
-      'Database',
+      'தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பவியல்',
+      'கணினியை இனங்காண்போம்',
+      'கணினியில் தரவுகள் எடுத்துக்காட்டப்படும் முறைகள்',
+      'தருக்க வாயில்களும் பூலியன் தர்க்கங்களும்',
+      'பணிசெயல் முறைகள்',
+      'சொல் முறைவழிப்படுத்தல்',
+      'இலத்திரனியல் விரிதாள்கள்',
+      'இலத்திரனியல் நிகழ்த்துகை',
+      'தரவுத்தளம்',
     ],
   },
   '11': {
@@ -28,12 +28,12 @@ export const GRADE_SYLLABUS_DATA = {
     subtitle: 'Explore All 06 Learning Units',
     unitCountLabel: '06 UNITS',
     units: [
-      'Programming Logic',
-      'Systems Development Life Cycle (SDLC)',
-      'Internet & Email',
-      'Spreadsheet Usage',
-      'Simple Web Design (HTML)',
-      'ICT & Society',
+      'பிரச்சினைகளைத் தீர்ப்பதற்கான செயல்முறைகளை எழுதுதல்',
+      'முறைமை விருத்தி வாழ்க்கை வட்டம்',
+      'இணையம் மற்றும் மின்னஞ்சல்',
+      'பல்லூடகப் பயன்பாடு',
+      'இணையத்தளங்களை வடிவமைத்தல்',
+      'சமூகமும் தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பமும்',
     ],
   },
 };
@@ -61,7 +61,7 @@ export function renderUnitRowsHtml(units) {
       return `
         <li class="syllabus-unit">
           <span class="syllabus-unit__num" aria-hidden="true">${num}</span>
-          <span class="syllabus-unit__name">${escapeHtml(unitName)}</span>
+          <span class="syllabus-unit__name" lang="ta">${escapeHtml(unitName)}</span>
         </li>
       `;
     })

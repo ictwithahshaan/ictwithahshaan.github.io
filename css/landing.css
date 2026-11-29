@@ -900,10 +900,14 @@ a {
 }
 
 .syllabus-unit__name {
+  font-family: var(--font-ta);
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--white);
-  line-height: 1.38;
+  line-height: 1.6;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 @media (max-width: 600px) {
