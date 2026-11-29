@@ -19,6 +19,7 @@ export const BOOK_STORE_CONFIG = {
       priceLkr: 2500,
       available: true,
       coverImage: './images/g10book.jpg',
+      isSpreadCover: true,
       tamilSummary:
         'தரம் 10 பாடப்பரப்பிலுள்ள 09 அலகுகளையும் Short Notes ஆக மாற்றி இந்த புத்தகம் வடிவமைக்கப்பட்டுள்ளது.',
       description:
@@ -39,6 +40,7 @@ export const BOOK_STORE_CONFIG = {
       priceLkr: 2500,
       available: true,
       coverImage: './images/g11book.jpg',
+      isSpreadCover: true,
       tamilSummary:
         'தரம் 11 பாடப்பரப்பிலுள்ள 06 அலகுகளையும் Short Notes ஆக மாற்றி இந்த புத்தகம் வடிவமைக்கப்பட்டுள்ளது.',
       description:
@@ -384,13 +386,26 @@ export function initIwaBookStore() {
 
   function renderCoverMarkup(book, fullSpread = false) {
     if (book.coverImage) {
+      if (fullSpread) {
+        return `
+          <img
+            src="${escapeHtml(book.coverImage)}"
+            alt="${escapeHtml(book.name)} full cover"
+            class="iwa-book-detail__img"
+            loading="lazy"
+          />
+        `;
+      }
+      const spreadClass = book.isSpreadCover ? ' iwa-book-cover--spread' : '';
       return `
-        <img
-          src="${escapeHtml(book.coverImage)}"
-          alt="${escapeHtml(book.name)} cover"
-          class="${fullSpread ? 'iwa-book-detail__img' : 'iwa-book-item__img'}"
-          loading="lazy"
-        />
+        <div class="iwa-book-cover${spreadClass}">
+          <img
+            src="${escapeHtml(book.coverImage)}"
+            alt="${escapeHtml(book.name)} front cover"
+            class="iwa-book-item__img"
+            loading="lazy"
+          />
+        </div>
       `;
     }
     return `
@@ -439,26 +454,26 @@ export function initIwaBookStore() {
                 ${escapeHtml(formatPriceLkr(book.priceLkr))}
               </div>
 
-              <div class="iwa-book-item__controls">
-                <div class="iwa-qty" role="group" aria-label="Quantity for ${escapeHtml(book.name)}">
-                  <button type="button" class="iwa-qty__btn" data-card-dec="${escapeHtml(book.id)}" aria-label="Decrease quantity" ${qty <= 1 || !orderable ? 'disabled' : ''}>-</button>
+              <div class="iwa-book-item__actions">
+                <div class="iwa-qty iwa-qty--card" role="group" aria-label="Quantity for ${escapeHtml(book.name)}">
+                  <button type="button" class="iwa-qty__btn" data-card-dec="${escapeHtml(book.id)}" aria-label="Decrease quantity" ${qty <= 1 || !orderable ? 'disabled' : ''}>&minus;</button>
                   <span class="iwa-qty__val">${qty}</span>
                   <button type="button" class="iwa-qty__btn" data-card-inc="${escapeHtml(book.id)}" aria-label="Increase quantity" ${qty >= 20 || !orderable ? 'disabled' : ''}>+</button>
                 </div>
 
                 <button
                   type="button"
-                  class="iwa-btn iwa-btn--blue"
+                  class="iwa-btn iwa-btn--blue iwa-book-item__add"
                   data-add-to-cart="${escapeHtml(book.id)}"
                   ${orderable ? '' : 'disabled'}
                 >
                   ${orderable ? 'Add to Cart' : 'Unavailable'}
                 </button>
-              </div>
 
-              <button type="button" class="iwa-link-btn" data-view-details="${escapeHtml(book.id)}">
-                View Details &rarr;
-              </button>
+                <button type="button" class="iwa-link-btn iwa-book-item__details" data-view-details="${escapeHtml(book.id)}">
+                  View Details &rarr;
+                </button>
+              </div>
             </div>
           </article>
         `;
@@ -507,7 +522,7 @@ export function initIwaBookStore() {
 
         <div class="iwa-book-detail__actions">
           <div class="iwa-qty" role="group" aria-label="Quantity for ${escapeHtml(book.name)}">
-            <button type="button" class="iwa-qty__btn" data-card-dec="${escapeHtml(book.id)}" aria-label="Decrease quantity" ${qty <= 1 || !orderable ? 'disabled' : ''}>-</button>
+            <button type="button" class="iwa-qty__btn" data-card-dec="${escapeHtml(book.id)}" aria-label="Decrease quantity" ${qty <= 1 || !orderable ? 'disabled' : ''}>&minus;</button>
             <span class="iwa-qty__val">${qty}</span>
             <button type="button" class="iwa-qty__btn" data-card-inc="${escapeHtml(book.id)}" aria-label="Increase quantity" ${qty >= 20 || !orderable ? 'disabled' : ''}>+</button>
           </div>
@@ -548,7 +563,7 @@ export function initIwaBookStore() {
               <div class="iwa-cart-row__unit">${escapeHtml(formatPriceLkr(unitPrice))} each</div>
               <div class="iwa-cart-row__bottom">
                 <div class="iwa-qty" role="group" aria-label="Cart quantity for ${escapeHtml(book.name)}">
-                  <button type="button" class="iwa-qty__btn" data-cart-dec="${escapeHtml(book.id)}" aria-label="Decrease cart quantity">-</button>
+                  <button type="button" class="iwa-qty__btn" data-cart-dec="${escapeHtml(book.id)}" aria-label="Decrease cart quantity">&minus;</button>
                   <span class="iwa-qty__val">${quantity}</span>
                   <button type="button" class="iwa-qty__btn" data-cart-inc="${escapeHtml(book.id)}" aria-label="Increase cart quantity" ${quantity >= 20 ? 'disabled' : ''}>+</button>
                 </div>
