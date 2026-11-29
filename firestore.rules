@@ -6,13 +6,17 @@ rules_version = '2';
  * Security Guarantees:
  * 1. Admin access requires Firebase Auth custom claim (`admin == true`) OR a server-managed
  *    `admins/{uid}` document with `active == true` (clients can never write to `admins`).
- * 2. Students can NEVER assign themselves `role: "admin"` on create or modify `uid`, `role`,
- *    `email`, or `createdAt` on update.
- * 3. Server timestamps (`request.time`) are enforced for `createdAt` and `updatedAt`.
- * 4. Only published educational content (`published == true`) is readable publicly (including books).
- * 5. Direct Firestore book orders require an authenticated student and validate ownership,
- *    quantities, prices, and arithmetic totals. Guest orders continue via WhatsApp.
- * 6. Default deny on all unmatched paths.
+ * 2. Student profile creation requires a non-empty Firebase Auth email claim matching the
+ *    submitted email case-insensitively, and strictly enforces `role == 'student'`.
+ * 3. Students can NEVER modify `uid`, `role`, `email`, or `createdAt` on profile update.
+ * 4. Server timestamps (`request.time`) are enforced for `createdAt`, `updatedAt`,
+ *    `lastWatchedAt`, and `downloadedAt`.
+ * 5. Only published educational content (`published == true`) is readable publicly (including books).
+ * 6. Direct Firestore book orders require an authenticated student, verify `books/{bookId}`
+ *    exists and is published & available, and validate `unitPriceLkr` and `totalPriceLkr`
+ *    directly against the stored `books/{bookId}.priceLkr` catalogue price.
+ *    Guest book orders continue via the WhatsApp ordering flow.
+ * 7. Default deny on all unmatched paths.
  */
 
 service cloud.firestore {
@@ -49,6 +53,10 @@ service cloud.firestore {
       return val is string && val.size() >= minLen && val.size() <= maxLen;
     }
 
+    function isValidDocId(val) {
+      return val is string && val.matches('^[a-zA-Z0-9_-]{1,80}$');
+    }
+
     function isValidGrade(grade) {
       return grade == 'Grade 10' || grade == 'Grade 11';
     }
@@ -63,9 +71,12 @@ service cloud.firestore {
         || isValidString(d.photoURL, 1, 500);
     }
 
+    // Strict email claim verification: never bypassed by missing or empty auth email claims.
     function matchesAuthEmail(email) {
-      let tokenEmail = request.auth.token.get('email', '');
-      return tokenEmail == '' || email.lower() == tokenEmail.lower();
+      return 'email' in request.auth.token
+        && request.auth.token.email is string
+        && request.auth.token.email.size() > 0
+        && email.lower() == request.auth.token.email.lower();
     }
 
     /* ---------- Student Profile Validators (Matches authService.js & dashboard.js) ---------- */
@@ -194,7 +205,20 @@ service cloud.firestore {
         && d.updatedAt == request.time;
     }
 
-    /* ---------- Book Order Validator (Authenticated Students Only) ---------- */
+    /* ---------- Book Order Validators (Authenticated Students Only; Verified Against books/{bookId}) ---------- */
+
+    // Matches existing siteData.js book catalogue schema (`priceLkr`, `available`, `published`).
+    function matchesBookCatalog(d) {
+      let book = get(/databases/$(database)/documents/books/$(d.bookId)).data;
+      return book.get('published', false) == true
+        && book.get('available', true) == true
+        && 'priceLkr' in book
+        && book.priceLkr is number
+        && book.priceLkr > 0
+        && book.priceLkr <= 100000
+        && d.unitPriceLkr == book.priceLkr
+        && d.totalPriceLkr == book.priceLkr * d.quantity;
+    }
 
     function isValidOrderCreate() {
       let d = request.resource.data;
@@ -217,7 +241,7 @@ service cloud.firestore {
         ])
         && d.uid == request.auth.uid
         && d.status == 'Pending'
-        && isValidString(d.bookId, 1, 80)
+        && isValidDocId(d.bookId)
         && isValidString(d.bookName, 2, 150)
         && isValidGrade(d.grade)
         && isValidString(d.customerName, 2, 100)
@@ -228,10 +252,9 @@ service cloud.firestore {
         && d.quantity >= 1
         && d.quantity <= 20
         && d.unitPriceLkr is number
-        && d.unitPriceLkr > 0
-        && d.unitPriceLkr <= 100000
         && d.totalPriceLkr is number
-        && d.totalPriceLkr == d.unitPriceLkr * d.quantity
+        && exists(/databases/$(database)/documents/books/$(d.bookId))
+        && matchesBookCatalog(d)
         && d.createdAt == request.time
         && d.updatedAt == request.time;
     }

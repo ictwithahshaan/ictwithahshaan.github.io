@@ -6,9 +6,13 @@ rules_version = '2';
  * Security Guarantees:
  * 1. Consistent admin verification with firestore.rules:
  *    Firebase Auth custom claim (`admin == true`) OR Firestore `admins/{uid}` with `active == true`.
- * 2. Book cover uploads restricted to admins only, max 5 MB, strict image MIME allowlist
- *    (JPEG, PNG, WebP — blocks SVG script injection).
- * 3. Default deny on all unmatched paths.
+ * 2. Book cover assets live at `books/{bookId}/{fileName}` and are publicly readable (`get`)
+ *    ONLY when Firestore `books/{bookId}` exists AND has `published == true`.
+ *    Draft/unpublished book covers are strictly restricted to active admins.
+ * 3. Book cover uploads are restricted to active admins, max 5 MB, and strict MIME types
+ *    (`image/jpeg`, `image/png`, `image/webp` — blocks SVG XSS).
+ * 4. Directory listing (`list`) is restricted to active admins only.
+ * 5. Default deny on all unmatched paths.
  */
 
 service firebase.storage {
@@ -28,6 +32,11 @@ service firebase.storage {
       );
     }
 
+    function isPublishedBook(bookId) {
+      return firestore.exists(/databases/(default)/documents/books/$(bookId))
+        && firestore.get(/databases/(default)/documents/books/$(bookId)).data.get('published', false) == true;
+    }
+
     function isAllowedBookCoverUpload() {
       return request.resource != null
         && request.resource.size > 0
@@ -35,9 +44,9 @@ service firebase.storage {
         && request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
     }
 
-    // Book cover images (public direct fetch, admin-only listing and writes)
-    match /books/{allPaths=**} {
-      allow get: if true;
+    // Book cover images: public `get` ONLY for published books; admins have full access
+    match /books/{bookId}/{fileName} {
+      allow get: if isPublishedBook(bookId) || isAdmin();
       allow list: if isAdmin();
       allow create, update: if isAdmin() && isAllowedBookCoverUpload();
       allow delete: if isAdmin();
