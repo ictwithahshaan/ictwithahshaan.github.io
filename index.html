@@ -78,17 +78,10 @@
       <main class="hero-grid">
         <!-- LEFT SECTION: Free ICT Learning -->
         <section class="left-col" aria-labelledby="main-heading">
-          <div class="hero-welcome">
-            <p class="hero-welcome__greeting">HELLO, STUDENTS! 👋</p>
-            <p class="hero-welcome__sub">Your ICT Journey Starts Here</p>
-          </div>
-
           <p class="hero-hashtag">#ict4genalpha</p>
 
-          <h1 id="main-heading" class="hero-heading">
-            LEARN ICT<br />
-            FOR <span class="hero-heading__free">FREE!</span>
-          </h1>
+          <h1 id="main-heading" class="hero-welcome__greeting">HELLO, STUDENTS! 👋</h1>
+          <p class="hero-welcome__sub">Your ICT Journey Starts Here</p>
 
           <p class="tamil-desc" lang="ta">
             தரம் 10 மற்றும் 11 ICT அனைத்து அலகுகளும் இலவசம்! இன்றே கற்றலைத் தொடங்குங்கள்!
@@ -97,10 +90,11 @@
           <!-- Fun Motivational Line -->
           <p class="hero-vibe">ICT Easy Paa! 💯 Chill Panni Padiii 😎</p>
 
-          <!-- Grade 10 & Grade 11 Course Cards -->
+          <!-- Grade 10 & Grade 11 Course Cards (Interactive Syllabus Popups) -->
           <div class="course-cards" aria-label="Available O/L ICT Grades">
-            <a href="https://www.youtube.com/@ictwithahshaan" target="_blank" rel="noopener noreferrer"
-              class="course-card" aria-label="Grade 10 ICT — 09 Units on YouTube">
+            <button type="button" class="course-card" data-syllabus-grade="10" aria-haspopup="dialog"
+              aria-expanded="false" aria-controls="iwa-syllabus-modal"
+              aria-label="Grade 10 ICT — 09 Units. Open Grade 10 syllabus">
               <div class="course-card__icon" aria-hidden="true">
                 <i class="fa-solid fa-desktop"></i>
               </div>
@@ -108,10 +102,11 @@
                 <div class="course-card__grade">GRADE 10</div>
                 <div class="course-card__units">09 UNITS</div>
               </div>
-            </a>
+            </button>
 
-            <a href="https://www.youtube.com/@ictwithahshaan" target="_blank" rel="noopener noreferrer"
-              class="course-card" aria-label="Grade 11 ICT — 06 Units on YouTube">
+            <button type="button" class="course-card" data-syllabus-grade="11" aria-haspopup="dialog"
+              aria-expanded="false" aria-controls="iwa-syllabus-modal"
+              aria-label="Grade 11 ICT — 06 Units. Open Grade 11 syllabus">
               <div class="course-card__icon" aria-hidden="true">
                 <i class="fa-solid fa-code"></i>
               </div>
@@ -119,7 +114,7 @@
                 <div class="course-card__grade">GRADE 11</div>
                 <div class="course-card__units">06 UNITS</div>
               </div>
-            </a>
+            </button>
           </div>
 
           <!-- Primary YouTube CTA -->
@@ -197,6 +192,7 @@
   </div>
 
   <script type="module" src="./js/bookstore.js"></script>
+  <script type="module" src="./js/syllabusPopup.js"></script>
 </body>
 
 </html>
