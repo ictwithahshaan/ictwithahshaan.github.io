@@ -1,9 +1,10 @@
 /**
- * Primary Navigation Bar & Responsive Mobile Slide-Out Drawer
+ * Primary Navigation Bar & Responsive Mobile Slide-Out Drawer (Auth-Aware)
  */
 
 import { BRAND } from '../data/siteData.js';
-import { escapeHtml, toggleTheme } from '../utils/ui.js';
+import { logoutUser } from '../services/authService.js';
+import { escapeHtml, showToast, toggleTheme } from '../utils/ui.js';
 
 export const NAV_ITEMS = [
   { label: 'Home', hash: '#/', icon: 'fa-house' },
@@ -63,7 +64,7 @@ export function renderNavbar() {
             <i class="fa-solid fa-moon"></i>
           </button>
 
-          <div class="navbar__auth-desktop">
+          <div class="navbar__auth-desktop" id="navbar-auth-desktop">
             <a href="#/login" class="btn btn-ghost btn-sm">Login</a>
             <a href="#/signup" class="btn btn-accent btn-sm">Sign Up</a>
           </div>
@@ -94,7 +95,7 @@ export function renderNavbar() {
         ${drawerLinksHtml}
       </nav>
 
-      <div class="mobile-drawer__footer">
+      <div class="mobile-drawer__footer" id="mobile-drawer-auth">
         <a href="#/login" class="btn btn-outline btn-block" data-drawer-close>
           <i class="fa-solid fa-right-to-bracket"></i> Login
         </a>
@@ -106,6 +107,17 @@ export function renderNavbar() {
   `;
 }
 
+function setDrawerState(open) {
+  const openBtn = document.getElementById('open-mobile-drawer');
+  const drawer = document.getElementById('mobile-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  drawer?.classList.toggle('is-open', open);
+  backdrop?.classList.toggle('is-open', open);
+  drawer?.setAttribute('aria-hidden', String(!open));
+  openBtn?.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
 export function bindNavbarEvents() {
   const navbar = document.getElementById('site-navbar');
   const openBtn = document.getElementById('open-mobile-drawer');
@@ -113,25 +125,19 @@ export function bindNavbarEvents() {
   const drawer = document.getElementById('mobile-drawer');
   const backdrop = document.getElementById('drawer-backdrop');
 
-  const setDrawer = (open) => {
-    drawer?.classList.toggle('is-open', open);
-    backdrop?.classList.toggle('is-open', open);
-    drawer?.setAttribute('aria-hidden', String(!open));
-    openBtn?.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
+  openBtn?.addEventListener('click', () => setDrawerState(true));
+  closeBtn?.addEventListener('click', () => setDrawerState(false));
+  backdrop?.addEventListener('click', () => setDrawerState(false));
 
-  openBtn?.addEventListener('click', () => setDrawer(true));
-  closeBtn?.addEventListener('click', () => setDrawer(false));
-  backdrop?.addEventListener('click', () => setDrawer(false));
-
-  drawer?.querySelectorAll('[data-drawer-close]').forEach((el) => {
-    el.addEventListener('click', () => setDrawer(false));
+  drawer?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-drawer-close]')) {
+      setDrawerState(false);
+    }
   });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && drawer?.classList.contains('is-open')) {
-      setDrawer(false);
+      setDrawerState(false);
     }
   });
 
@@ -139,12 +145,87 @@ export function bindNavbarEvents() {
     btn.addEventListener('click', toggleTheme);
   });
 
-  // Hide desktop auth group on <= 1100px cleanly via CSS media query helper
   const syncScroll = () => {
     navbar?.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   window.addEventListener('scroll', syncScroll, { passive: true });
   syncScroll();
+}
+
+export function updateNavbarAuth(authState) {
+  const desktopEl = document.getElementById('navbar-auth-desktop');
+  const mobileEl = document.getElementById('mobile-drawer-auth');
+  if (!desktopEl || !mobileEl) return;
+
+  if (authState?.status === 'authenticated' && authState.user) {
+    const displayName =
+      authState.profile?.firstName ||
+      authState.user.displayName?.split(' ')[0] ||
+      'Student';
+    const photoURL = authState.profile?.photoURL || authState.user.photoURL || null;
+    const initials = displayName.charAt(0).toUpperCase() || 'S';
+    const dashHref = authState.profileComplete ? '#/dashboard' : '#/complete-profile';
+
+    desktopEl.innerHTML = `
+      <a href="${dashHref}" class="nav-user-pill" title="Open Dashboard">
+        <span class="avatar-circle">
+          ${
+            photoURL
+              ? `<img src="${escapeHtml(photoURL)}" alt="${escapeHtml(displayName)}" referrerpolicy="no-referrer" />`
+              : `<span>${escapeHtml(initials)}</span>`
+          }
+        </span>
+        <span>${escapeHtml(displayName)}</span>
+      </a>
+      ${
+        authState.isAdmin
+          ? `<a href="#/admin" class="btn btn-outline btn-sm"><i class="fa-solid fa-shield-halved"></i> Admin</a>`
+          : ''
+      }
+      <button type="button" class="btn btn-ghost btn-sm" data-nav-logout title="Sign out">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </button>
+    `;
+
+    mobileEl.innerHTML = `
+      <a href="${dashHref}" class="btn btn-primary btn-block" data-drawer-close>
+        <i class="fa-solid fa-gauge-high"></i> ${authState.profileComplete ? 'My Dashboard' : 'Complete Profile'}
+      </a>
+      ${
+        authState.isAdmin
+          ? `<a href="#/admin" class="btn btn-outline btn-block" data-drawer-close>
+              <i class="fa-solid fa-shield-halved"></i> Admin Panel
+            </a>`
+          : ''
+      }
+      <button type="button" class="btn btn-ghost btn-block" style="color:var(--iwa-danger);" data-nav-logout data-drawer-close>
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    `;
+
+    document.querySelectorAll('[data-nav-logout]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await logoutUser();
+        showToast('Signed out successfully.', 'info');
+        window.location.hash = '#/';
+      });
+    });
+    return;
+  }
+
+  desktopEl.innerHTML = `
+    <a href="#/login" class="btn btn-ghost btn-sm">Login</a>
+    <a href="#/signup" class="btn btn-accent btn-sm">Sign Up</a>
+  `;
+
+  mobileEl.innerHTML = `
+    <a href="#/login" class="btn btn-outline btn-block" data-drawer-close>
+      <i class="fa-solid fa-right-to-bracket"></i> Login
+    </a>
+    <a href="#/signup" class="btn btn-accent btn-block" data-drawer-close>
+      <i class="fa-solid fa-user-plus"></i> Sign Up
+    </a>
+  `;
 }
 
 export function updateActiveNav(currentPath) {

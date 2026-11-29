@@ -1,0 +1,152 @@
+rules_version = '2';
+
+/**
+ * IWA Digital Academy — Production Firestore Security Rules
+ *
+ * Security Guarantees:
+ * 1. Students can NEVER assign themselves `role: "admin"` on create or elevate `role` on update.
+ * 2. Admin status is strictly verified via Firebase Auth Custom Claim (`admin == true`)
+ *    OR server-only `admins/{uid}` allowlist (which clients can never write to).
+ * 3. Public users can only read published educational content.
+ * 4. Students can only read/write their own profile and private learning progress.
+ */
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ---------- Helper Functions ---------- */
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // Verified admin check: Auth custom claim OR server-managed admins/{uid} doc.
+    // Never trusts client-writable fields!
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidGrade(grade) {
+      return grade == 'Grade 10' || grade == 'Grade 11';
+    }
+
+    function isValidStudentCreate(uid) {
+      let d = request.resource.data;
+      return d.uid == uid
+        && d.role == 'student'
+        && isValidString(d.firstName, 1, 60)
+        && isValidString(d.lastName, 1, 60)
+        && isValidString(d.email, 3, 150)
+        && isValidGrade(d.grade)
+        && isValidString(d.school, 2, 120)
+        && isValidString(d.city, 2, 80)
+        && (!('photoURL' in d) || d.photoURL == null || d.photoURL is string);
+    }
+
+    function isValidStudentUpdate(uid) {
+      let d = request.resource.data;
+      let existing = resource.data;
+      // Strictly forbid changing uid or role!
+      return d.uid == existing.uid
+        && d.uid == uid
+        && d.role == existing.role
+        && d.role == 'student'
+        && isValidString(d.firstName, 1, 60)
+        && isValidString(d.lastName, 1, 60)
+        && isValidString(d.email, 3, 150)
+        && isValidGrade(d.grade)
+        && isValidString(d.school, 2, 120)
+        && isValidString(d.city, 2, 80)
+        && (!('photoURL' in d) || d.photoURL == null || d.photoURL is string);
+    }
+
+    /* ---------- Server-Managed Admin Allowlist ---------- */
+    // Add authorized admin UIDs ONLY via Firebase Console or Firebase Admin SDK.
+    match /admins/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    /* ---------- Student & User Profiles ---------- */
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create: if isOwner(uid) && isValidStudentCreate(uid);
+      allow update: if (isOwner(uid) && isValidStudentUpdate(uid)) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /* ---------- Private Student Learning Progress ---------- */
+    match /studentProgress/{uid}/{subcollection}/{docId} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+        && (subcollection == 'lessons' || subcollection == 'downloads' || subcollection == 'units');
+      allow delete: if isAdmin();
+    }
+
+    /* ---------- Public Educational Content (Admin-Managed) ---------- */
+    match /courses/{courseId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /units/{unitId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /lessons/{lessonId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /tutorials/{tutorialId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /pastPapers/{paperId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /books/{bookId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    /* ---------- Book Orders ---------- */
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create: if request.resource.data.status == 'Pending'
+        && isValidString(request.resource.data.customerName, 2, 100)
+        && isValidString(request.resource.data.contactNumber, 9, 20)
+        && isValidString(request.resource.data.bookName, 2, 150)
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1
+        && request.resource.data.quantity <= 20
+        && (!('uid' in request.resource.data) || (isSignedIn() && request.resource.data.uid == request.auth.uid));
+      allow update, delete: if isAdmin();
+    }
+
+    /* ---------- Default Deny ---------- */
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

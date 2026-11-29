@@ -1,0 +1,11 @@
+# Local environment & private overrides
+.env
+.env.*
+!.env.example
+js/config/firebaseConfig.local.js
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
