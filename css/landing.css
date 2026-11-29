@@ -127,21 +127,18 @@ a {
 }
 
 .hero-hashtag {
+  display: inline-block;
   font-family: var(--font-en);
   font-size: clamp(0.95rem, 1.35vw, 1.15rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--bg-black);
-  background: none;
+  background-color: var(--blue);
   border: none;
   outline: none;
   border-radius: 0;
-  padding: 0;
-  text-shadow:
-    0 0 2px var(--blue),
-    0 0 5px var(--blue),
-    0 0 11px var(--blue),
-    0 0 20px rgba(30, 136, 249, 0.85);
+  padding: 0.1em 0.35em;
+  text-shadow: none;
   margin-bottom: 0.55rem;
   line-height: 1.2;
 }
