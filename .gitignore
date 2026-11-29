@@ -4,6 +4,14 @@
 !.env.example
 js/config/firebaseConfig.local.js
 
+# Local dev-only testing dependencies & Firebase emulator artifacts
+node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+
 # OS & editor artifacts
 .DS_Store
 Thumbs.db
