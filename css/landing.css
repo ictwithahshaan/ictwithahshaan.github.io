@@ -285,8 +285,8 @@ a {
 .brand-showcase {
   position: relative;
   width: 100%;
-  max-width: 490px;
-  padding: clamp(1.85rem, 3.6vh, 2.65rem) clamp(1.4rem, 2.6vw, 2.25rem);
+  max-width: 500px;
+  padding: clamp(1.35rem, 2.6vh, 2rem) clamp(1.35rem, 2.4vw, 2rem);
   border-radius: 22px;
   background: linear-gradient(155deg, rgba(9, 105, 255, 0.13) 0%, rgba(7, 11, 20, 0.9) 58%, rgba(0, 0, 0, 0.96) 100%);
   border: 1px solid rgba(9, 105, 255, 0.36);
@@ -299,8 +299,8 @@ a {
 
 .tech-graphic {
   width: 100%;
-  max-width: 290px;
-  margin: 0 auto clamp(1.1rem, 2.2vh, 1.6rem);
+  max-width: 215px;
+  margin: 0 auto clamp(0.75rem, 1.5vh, 1.1rem);
 }
 
 .tech-graphic svg {
@@ -315,11 +315,11 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .brand-wordmark__top {
-  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-size: clamp(1.65rem, 2.9vw, 2.45rem);
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -329,11 +329,11 @@ a {
 
 .brand-wordmark__highlight {
   display: inline-block;
-  padding: 0.22em 0.55em;
-  border-radius: 12px;
+  padding: 0.2em 0.52em;
+  border-radius: 11px;
   background-color: var(--blue);
   color: var(--yellow);
-  font-size: clamp(2.25rem, 4.1vw, 3.55rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.05;
@@ -342,11 +342,11 @@ a {
 }
 
 .brand-tagline {
-  margin-top: clamp(1rem, 2.2vh, 1.45rem);
-  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  margin-top: clamp(0.7rem, 1.4vh, 1rem);
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.9);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .brand-tagline strong {
@@ -354,13 +354,113 @@ a {
   font-weight: 700;
 }
 
+/* Educator Profile Inside Right Branding Card */
+.educator-card {
+  margin-top: clamp(0.95rem, 1.8vh, 1.25rem);
+  padding-top: clamp(0.95rem, 1.8vh, 1.25rem);
+  border-top: 1px solid rgba(9, 105, 255, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.educator-card__frame {
+  width: clamp(118px, 14vh, 148px);
+  aspect-ratio: 4 / 4.25;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(9, 105, 255, 0.75);
+  background: #060C18;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.6),
+    0 0 0 4px rgba(9, 105, 255, 0.14);
+  flex-shrink: 0;
+}
+
+.educator-card__photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+.educator-card__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.educator-card__name {
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.educator-card__degree {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.42rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.4;
+  max-width: 340px;
+}
+
+.educator-card__degree i {
+  color: var(--blue);
+  font-size: 0.85rem;
+  margin-top: 0.18rem;
+  flex-shrink: 0;
+}
+
+.educator-card__university {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0.015em;
+}
+
+.educator-card__phone {
+  margin-top: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(9, 105, 255, 0.14);
+  border: 1px solid rgba(9, 105, 255, 0.55);
+  color: var(--yellow);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.educator-card__phone i {
+  font-size: 0.78rem;
+  color: var(--yellow);
+}
+
+.educator-card__phone:hover {
+  background: rgba(9, 105, 255, 0.28);
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
 /* Educational Tech Symbol Pills */
 .tech-badges {
-  margin-top: clamp(1.1rem, 2.2vh, 1.5rem);
+  margin-top: clamp(0.85rem, 1.6vh, 1.15rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .tech-badge {
