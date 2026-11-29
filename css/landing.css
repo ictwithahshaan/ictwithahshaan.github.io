@@ -177,20 +177,66 @@ a {
 
 /* Fun Motivational Line (Between Tamil Description and Grade Cards) */
 .hero-vibe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-top: clamp(0.85rem, 1.7vh, 1.2rem);
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.95rem;
+  padding: 0.52rem 1rem;
   border-radius: 10px;
-  background: rgba(30, 136, 249, 0.12);
-  border: 1px solid rgba(30, 136, 249, 0.34);
-  border-left: 3px solid var(--blue);
-  box-shadow: 0 0 22px rgba(30, 136, 249, 0.14);
+  background-color: #101A2A;
+  border: 1px solid #66551A;
   font-size: clamp(0.92rem, 1.18vw, 1.06rem);
   font-weight: 700;
   letter-spacing: 0.015em;
   color: var(--yellow);
   line-height: 1.4;
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.hero-vibe::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 34%;
+  height: 140%;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+  transform: translateX(-140%) skewX(-18deg);
+  animation: vibeLightSweep 6s ease-in-out infinite;
+}
+
+.hero-vibe:hover {
+  background-color: #142034;
+  border-color: #8A7426;
+  transform: translateY(-1px);
+}
+
+@keyframes vibeLightSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  52% {
+    opacity: 1;
+  }
+  58%,
+  100% {
+    transform: translateX(340%) skewX(-18deg);
+    opacity: 0;
+  }
 }
 
 /* Course Cards: Grade 10 & Grade 11 */
@@ -948,5 +994,10 @@ a {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .hero-vibe::before {
+    animation: none;
+    opacity: 0;
   }
 }
