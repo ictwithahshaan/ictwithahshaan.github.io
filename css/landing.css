@@ -1,6 +1,6 @@
 /* ==========================================================================
    ICT With Ahshaan (IWA) — Single-Screen Promotional Landing Page
-   Palette: Black #000000 | White #FFFFFF | Blue #0969FF | Yellow #FFD400 | YouTube Red #FF0000
+   Palette: Black #000000 | White #FFFFFF | Blue #1E88F9 | Yellow #FFD400 | YouTube Red #FF0000
    Fonts: Poppins (English) + Noto Sans Tamil (Tamil)
    ========================================================================== */
 
@@ -10,15 +10,17 @@
   --white: #FFFFFF;
   --text-muted: rgba(255, 255, 255, 0.78);
   --text-subtle: rgba(255, 255, 255, 0.56);
-  --blue: #0969FF;
-  --blue-glow: rgba(9, 105, 255, 0.35);
-  --blue-soft: rgba(9, 105, 255, 0.12);
+  --blue: #1E88F9;
+  --blue-rgb: 30, 136, 249;
+  --blue-light: #55A6FF;
+  --blue-glow: rgba(30, 136, 249, 0.35);
+  --blue-soft: rgba(30, 136, 249, 0.12);
   --yellow: #FFD400;
   --yt-red: #FF0000;
   --yt-red-hover: #E00000;
   --font-en: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-ta: 'Noto Sans Tamil', 'Poppins', sans-serif;
-  --strip-width: clamp(92px, 9.5vh, 120px);
+  --strip-width: clamp(108px, 11.4vh, 148px);
 }
 
 *,
@@ -70,8 +72,8 @@ a {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 68% 42%, rgba(9, 105, 255, 0.2) 0%, rgba(9, 105, 255, 0.05) 34%, transparent 62%),
-    radial-gradient(circle at 16% 82%, rgba(9, 105, 255, 0.11) 0%, transparent 45%);
+    radial-gradient(circle at 68% 42%, rgba(30, 136, 249, 0.2) 0%, rgba(30, 136, 249, 0.05) 34%, transparent 62%),
+    radial-gradient(circle at 16% 82%, rgba(30, 136, 249, 0.11) 0%, transparent 45%);
   pointer-events: none;
   z-index: 0;
 }
@@ -81,8 +83,8 @@ a {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(rgba(9, 105, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(9, 105, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(30, 136, 249, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 136, 249, 0.05) 1px, transparent 1px);
   background-size: 52px 52px;
   mask-image: radial-gradient(circle at 60% 50%, rgba(0, 0, 0, 0.7), transparent 80%);
   -webkit-mask-image: radial-gradient(circle at 60% 50%, rgba(0, 0, 0, 0.7), transparent 80%);
@@ -130,7 +132,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--blue);
-  text-shadow: 0 0 18px rgba(9, 105, 255, 0.65);
+  text-shadow: 0 0 18px rgba(30, 136, 249, 0.65);
   margin-bottom: 0.55rem;
   line-height: 1.2;
 }
@@ -161,7 +163,7 @@ a {
   height: clamp(5px, 0.65vw, 8px);
   background: var(--blue);
   border-radius: 999px;
-  box-shadow: 0 0 18px rgba(9, 105, 255, 0.85);
+  box-shadow: 0 0 18px rgba(30, 136, 249, 0.85);
 }
 
 .tamil-desc {
@@ -181,10 +183,10 @@ a {
   align-items: center;
   padding: 0.5rem 0.95rem;
   border-radius: 10px;
-  background: rgba(9, 105, 255, 0.12);
-  border: 1px solid rgba(9, 105, 255, 0.34);
+  background: rgba(30, 136, 249, 0.12);
+  border: 1px solid rgba(30, 136, 249, 0.34);
   border-left: 3px solid var(--blue);
-  box-shadow: 0 0 22px rgba(9, 105, 255, 0.14);
+  box-shadow: 0 0 22px rgba(30, 136, 249, 0.14);
   font-size: clamp(0.92rem, 1.18vw, 1.06rem);
   font-weight: 700;
   letter-spacing: 0.015em;
@@ -208,25 +210,25 @@ a {
   gap: 0.95rem;
   padding: 1.05rem 1.2rem;
   border-radius: 14px;
-  background: rgba(9, 105, 255, 0.07);
+  background: rgba(30, 136, 249, 0.07);
   border: 1.5px solid var(--blue);
-  box-shadow: 0 0 0 1px rgba(9, 105, 255, 0.14), 0 10px 26px rgba(9, 105, 255, 0.12);
+  box-shadow: 0 0 0 1px rgba(30, 136, 249, 0.14), 0 10px 26px rgba(30, 136, 249, 0.12);
   transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .course-card:hover {
   transform: translateY(-3px);
-  background: rgba(9, 105, 255, 0.15);
-  border-color: #3B8BFF;
-  box-shadow: 0 14px 32px rgba(9, 105, 255, 0.28);
+  background: rgba(30, 136, 249, 0.15);
+  border-color: var(--blue-light);
+  box-shadow: 0 14px 32px rgba(30, 136, 249, 0.28);
 }
 
 .course-card__icon {
   width: 46px;
   height: 46px;
   border-radius: 11px;
-  background: rgba(9, 105, 255, 0.2);
-  border: 1px solid rgba(9, 105, 255, 0.5);
+  background: rgba(30, 136, 249, 0.2);
+  border: 1px solid rgba(30, 136, 249, 0.5);
   color: var(--yellow);
   display: flex;
   align-items: center;
@@ -318,11 +320,11 @@ a {
   max-width: 850px;
   padding: clamp(1.65rem, 3vh, 2.25rem) clamp(1.65rem, 2.8vw, 2.5rem);
   border-radius: 22px;
-  background: linear-gradient(155deg, rgba(9, 105, 255, 0.14) 0%, rgba(7, 11, 20, 0.92) 58%, rgba(0, 0, 0, 0.96) 100%);
-  border: 1.5px solid rgba(9, 105, 255, 0.42);
+  background: linear-gradient(155deg, rgba(30, 136, 249, 0.14) 0%, rgba(7, 11, 20, 0.92) 58%, rgba(0, 0, 0, 0.96) 100%);
+  border: 1.5px solid rgba(30, 136, 249, 0.42);
   box-shadow:
     0 22px 60px rgba(0, 0, 0, 0.72),
-    0 0 60px rgba(9, 105, 255, 0.18),
+    0 0 60px rgba(30, 136, 249, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
@@ -341,11 +343,11 @@ a {
   max-width: 100%;
   border-radius: 16px;
   overflow: hidden;
-  border: 2px solid rgba(9, 105, 255, 0.82);
+  border: 2px solid rgba(30, 136, 249, 0.82);
   background: #060C18;
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.6),
-    0 0 0 4px rgba(9, 105, 255, 0.15);
+    0 0 0 4px rgba(30, 136, 249, 0.15);
   flex-shrink: 0;
 }
 
@@ -406,13 +408,13 @@ a {
   gap: 0.5rem;
   padding: 0.5rem 1.25rem;
   border-radius: 999px;
-  background: rgba(9, 105, 255, 0.16);
-  border: 1.5px solid rgba(9, 105, 255, 0.62);
+  background: rgba(30, 136, 249, 0.16);
+  border: 1.5px solid rgba(30, 136, 249, 0.62);
   color: var(--yellow);
   font-size: clamp(0.88rem, 1.02vw, 0.96rem);
   font-weight: 700;
   letter-spacing: 0.03em;
-  box-shadow: 0 6px 18px rgba(9, 105, 255, 0.18);
+  box-shadow: 0 6px 18px rgba(30, 136, 249, 0.18);
   transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
@@ -422,9 +424,9 @@ a {
 }
 
 .educator-card__phone:hover {
-  background: rgba(9, 105, 255, 0.3);
+  background: rgba(30, 136, 249, 0.3);
   border-color: var(--blue);
-  box-shadow: 0 10px 24px rgba(9, 105, 255, 0.32);
+  box-shadow: 0 10px 24px rgba(30, 136, 249, 0.32);
   transform: translateY(-2px);
 }
 
@@ -433,7 +435,7 @@ a {
   margin-top: 0.7rem;
   padding-top: 0.7rem;
   width: 100%;
-  border-top: 1px solid rgba(9, 105, 255, 0.28);
+  border-top: 1px solid rgba(30, 136, 249, 0.28);
   font-size: clamp(0.86rem, 1vw, 0.94rem);
   font-weight: 500;
   color: var(--white);
@@ -460,7 +462,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.25rem 0;
+  padding: 0.75rem 0;
   margin: 0;
   z-index: 2;
   overflow: hidden;
@@ -471,13 +473,13 @@ a {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   font-family: var(--font-en);
-  font-size: clamp(2.15rem, 6.8vh, 4.5rem);
-  font-size: clamp(2.15rem, 6.8dvh, 4.5rem);
+  font-size: clamp(2.85rem, 9.8vh, 7.8rem);
+  font-size: clamp(2.85rem, 9.8dvh, 7.8rem);
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-transform: lowercase;
   white-space: nowrap;
-  line-height: 1.05;
+  line-height: 1;
   text-align: center;
   user-select: none;
 }
@@ -498,7 +500,7 @@ a {
   max-width: 1260px;
   margin: clamp(1.25rem, 2.5vh, 2rem) auto 0;
   padding-top: 1.15rem;
-  border-top: 1px solid rgba(9, 105, 255, 0.55);
+  border-top: 1px solid rgba(30, 136, 249, 0.55);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -520,7 +522,7 @@ a {
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(9, 105, 255, 0.45);
+  border: 1px solid rgba(30, 136, 249, 0.45);
   color: var(--white);
   font-size: 1.05rem;
   transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, color 200ms ease;
@@ -549,12 +551,12 @@ a {
    ========================================================================== */
 @media (max-width: 1040px) {
   :root {
-    --strip-width: clamp(82px, 8.8vh, 104px);
+    --strip-width: clamp(94px, 10vh, 118px);
   }
 
   .vertical-strip__handle {
-    font-size: clamp(2rem, 6.2vh, 3.85rem);
-    font-size: clamp(2rem, 6.2dvh, 3.85rem);
+    font-size: clamp(2.5rem, 8.6vh, 5.2rem);
+    font-size: clamp(2.5rem, 8.6dvh, 5.2rem);
   }
 
   .hero-grid {
