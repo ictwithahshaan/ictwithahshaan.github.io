@@ -29,28 +29,35 @@ export const EDUCATOR = {
   university: 'Robert Gordon University, UK',
   phone: '0742663484',
   tagline: 'Our Goal is to Unlock Your "A" Grade in ICT.',
-  // Existing repo contains images/sir.jpg; set useExistingPhoto to false if replacing with a new portrait.
-  existingPhotoPath: './images/sir.jpg',
+  photoPath: './images/sir.jpg',
+  introduction:
+    'Founder and ICT Educator at ICT With Ahshaan (IWA Digital Academy), dedicated to helping Sri Lankan GCE Ordinary Level Grade 10 and Grade 11 Tamil Medium students build strong practical and conceptual mastery in ICT.',
+  mission:
+    'To make GCE O/L ICT clear, practical, and accessible for Tamil Medium students across Sri Lanka—empowering every learner to write exams with confidence and unlock their "A" grade.',
   teachingApproach: [
     {
+      number: '01',
       title: 'Conceptual Clarity',
       icon: 'fa-lightbulb',
       description:
         'Breaking down technical jargon into simple Tamil explanations with real-world analogies.',
     },
     {
+      number: '02',
       title: 'Practical Focus',
       icon: 'fa-laptop-code',
       description:
         '70% of class time dedicated to hands-on software practice and problem-solving.',
     },
     {
+      number: '03',
       title: 'Exam Strategy',
       icon: 'fa-award',
       description:
         'Teaching answer presentation techniques that maximize marks in government exams.',
     },
     {
+      number: '04',
       title: 'Continuous Support',
       icon: 'fa-comments',
       description:
@@ -64,6 +71,7 @@ export const COURSES = [
     id: 'grade-10',
     grade: 10,
     title: 'GRADE 10 – ICT',
+    shortTitle: 'Grade 10 ICT',
     subtitle: 'GCE O/L ICT (Tamil Medium)',
     unitCount: 9,
     unitCountLabel: '09 Units',
@@ -77,66 +85,93 @@ export const COURSES = [
     units: [
       {
         id: 'g10-u1',
+        grade: 10,
         number: 1,
+        icon: 'fa-tower-broadcast',
         title: 'Data and Communication Technology',
         tamilTitle: 'தகவல் மற்றும் தொடர்பாடல் தொழினுட்பவியல்',
-        description: 'Introduction to ICT concepts, data vs. information, and communication technologies.',
+        description:
+          'Introduction to ICT concepts, data vs. information, information life cycle, and modern communication technologies.',
       },
       {
         id: 'g10-u2',
+        grade: 10,
         number: 2,
+        icon: 'fa-computer',
         title: 'Computer Basics',
         tamilTitle: 'கணினியை இனங்காண்போம்',
-        description: 'Evolution of computers, hardware components, classification, and system architecture.',
+        description:
+          'Evolution of computers, hardware components, classification of computers, and basic system architecture.',
       },
       {
         id: 'g10-u3',
+        grade: 10,
         number: 3,
+        icon: 'fa-calculator',
         title: 'Data Representation',
         tamilTitle: 'கணினியில் தரவுகள் எடுத்துக்காட்டப்படும் முறைகள்',
-        description: 'Binary, octal, decimal, hexadecimal number systems, and character encoding (BCD, ASCII, Unicode).',
+        description:
+          'Binary, octal, decimal, and hexadecimal number systems, conversions, and character coding (BCD, ASCII, Unicode).',
       },
       {
         id: 'g10-u4',
+        grade: 10,
         number: 4,
+        icon: 'fa-microchip',
         title: 'Logic Gates',
         tamilTitle: 'தருக்க வாயில்களும் பூலியன் தர்க்கங்களும்',
-        description: 'Basic and combinational logic gates (AND, OR, NOT, NAND, NOR), truth tables, and Boolean circuits.',
+        description:
+          'Basic and combinational logic gates (AND, OR, NOT, NAND, NOR), truth tables, Boolean expressions, and logic circuits.',
       },
       {
         id: 'g10-u5',
+        grade: 10,
         number: 5,
+        icon: 'fa-gears',
         title: 'Operating Systems',
         tamilTitle: 'பணிசெயல் முறைமைகள்',
-        description: 'Types and functions of operating systems, process/memory management, and file systems.',
+        description:
+          'Types and functions of operating systems, user interfaces, process and memory management, and file organization.',
       },
       {
         id: 'g10-u6',
+        grade: 10,
         number: 6,
+        icon: 'fa-file-word',
         title: 'MS Word',
         tamilTitle: 'சொல் முறைவழிப்படுத்தல்',
-        description: 'Word processing essentials, formatting, tables, mail merge, and document preparation.',
+        description:
+          'Word processing fundamentals, formatting, tables, page layout, mail merge, and professional document creation.',
       },
       {
         id: 'g10-u7',
+        grade: 10,
         number: 7,
+        icon: 'fa-file-excel',
         title: 'MS Excel',
         tamilTitle: 'இலத்திரனியல் விரிதாள்கள்',
-        description: 'Electronic spreadsheets, cell referencing, formulas, functions, and data charts.',
+        description:
+          'Electronic spreadsheets, relative & absolute cell referencing, formulas, built-in functions, and data charts.',
       },
       {
         id: 'g10-u8',
+        grade: 10,
         number: 8,
+        icon: 'fa-file-powerpoint',
         title: 'PowerPoint',
         tamilTitle: 'இலத்திரனியல் நிகழ்த்துகை',
-        description: 'Designing structured electronic presentations, layouts, transitions, and multimedia slides.',
+        description:
+          'Designing clear electronic presentations, slide layouts, visual hierarchy, transitions, and multimedia integration.',
       },
       {
         id: 'g10-u9',
+        grade: 10,
         number: 9,
+        icon: 'fa-database',
         title: 'Database',
         tamilTitle: 'தரவுத்தளம்',
-        description: 'Relational database design, tables, primary/foreign keys, forms, queries, and reports.',
+        description:
+          'Relational database concepts, tables, primary & foreign keys, data types, forms, queries, and structured reports.',
       },
     ],
   },
@@ -144,12 +179,13 @@ export const COURSES = [
     id: 'grade-11',
     grade: 11,
     title: 'GRADE 11 – ICT',
+    shortTitle: 'Grade 11 ICT',
     subtitle: 'GCE O/L ICT (Tamil Medium)',
     unitCount: 6,
     unitCountLabel: '06 Units',
     accent: true,
     description:
-      'Master Pascal programming, SDLC, Internet & Email, practical applications, HTML web design, and ICT in society for GCE O/L exam excellence.',
+      'Master Pascal programming, SDLC, Internet & Email, Multimedia Applications, HTML web design, and ICT in society for GCE O/L exam excellence.',
     schedule: [
       { day: 'Saturday', time: '08:00 PM – 09:00 PM' },
       { day: 'Sunday', time: '08:00 PM – 09:00 PM' },
@@ -157,45 +193,63 @@ export const COURSES = [
     units: [
       {
         id: 'g11-u1',
+        grade: 11,
         number: 1,
+        icon: 'fa-code',
         title: 'Programming Logic (Pascal)',
         tamilTitle: 'பிரச்சினைகளைத் தீர்ப்பதற்குச் செய்நிரல்களை எழுதுதல்',
-        description: 'Flowcharts, pseudocode, control structures, arrays, and Pascal programming fundamentals.',
+        description:
+          'Problem-solving steps, flowcharts, pseudocode, control structures (sequence, selection, repetition), arrays, and Pascal programming.',
       },
       {
         id: 'g11-u2',
+        grade: 11,
         number: 2,
+        icon: 'fa-diagram-project',
         title: 'Systems Development Life Cycle (SDLC)',
         tamilTitle: 'தகவல் முறைமை விருத்திச் செயன்முறை',
-        description: 'System analysis, design, coding, testing, deployment methods, and maintenance.',
+        description:
+          'Stages of information system development: requirement analysis, design, coding, testing, deployment methods, and maintenance.',
       },
       {
         id: 'g11-u3',
+        grade: 11,
         number: 3,
+        icon: 'fa-globe',
         title: 'Internet and Email',
         tamilTitle: 'இணையம் மற்றும் மின்னஞ்சல்',
-        description: 'How the Internet works, IP/DNS/URLs, protocols, web services, and electronic mail.',
+        description:
+          'How the Internet operates, IP addresses, DNS, URLs, protocols (HTTP/HTTPS/SMTP), web services, and electronic mail.',
       },
       {
         id: 'g11-u4',
+        grade: 11,
         number: 4,
-        title: 'Spreadsheet Usage',
-        tamilTitle: 'பல்லூடகப் பயன்பாடு / பிரயோகப் பயிற்சிகள்',
-        description: 'Practical O/L software problem-solving and applied digital media/spreadsheet skills.',
+        icon: 'fa-photo-film',
+        title: 'Multimedia Applications',
+        tamilTitle: 'பல்லூடகப் பயன்பாடு',
+        description:
+          'Digital graphics (raster & vector), audio and video editing fundamentals, animation principles, and multimedia integration.',
       },
       {
         id: 'g11-u5',
+        grade: 11,
         number: 5,
+        icon: 'fa-laptop-code',
         title: 'Simple Web Design (HTML)',
         tamilTitle: 'எளிய இணையத்தளங்களை வடிவமைத்தல்',
-        description: 'HTML document structure, headings, lists, links, images, tables, and publishing basics.',
+        description:
+          'Web design principles, HTML document structure, headings, lists, hyperlinks, images, tables, and publishing basics.',
       },
       {
         id: 'g11-u6',
+        grade: 11,
         number: 6,
+        icon: 'fa-shield-halved',
         title: 'ICT and Society',
         tamilTitle: 'சமூகமும் தகவல் மற்றும் தொடர்பாடல் தொழினுட்பவியலும்',
-        description: 'Legal, ethical, health, and security issues in ICT, cyber safety, and digital citizenship.',
+        description:
+          'Legal, ethical, health, and security aspects of ICT, intellectual property, cyber safety, and responsible digital citizenship.',
       },
     ],
   },
@@ -210,7 +264,7 @@ export const INITIAL_LESSONS = [
     id: 'lesson-g10-u4-01',
     title: 'Grade 10 – Unit 04: Logic Gates (1st Class)',
     description:
-      'Introduction to Logic Gates and Boolean Logic explained clearly in Tamil Medium for GCE O/L students.',
+      'Introduction to Logic Gates and Boolean Logic explained clearly in Tamil Medium for GCE O/L students. Covers basic gate symbols, truth tables, and foundational exam concepts.',
     grade: 10,
     unitId: 'g10-u4',
     unitNumber: 4,
@@ -219,13 +273,14 @@ export const INITIAL_LESSONS = [
     youtubeUrl: 'https://youtu.be/HE-NLBVM_Uo',
     youtubeVideoId: 'HE-NLBVM_Uo',
     thumbnail: './images/g10u4.jpg',
+    duration: null,
     published: true,
   },
   {
     id: 'lesson-g11-u5-01',
     title: 'Grade 11 – Unit 05: Simple Web Design (HTML) – 1st Class',
     description:
-      'Step-by-step introduction to HyperText Markup Language (HTML) fundamentals and webpage structure.',
+      'Step-by-step introduction to HyperText Markup Language (HTML) fundamentals, document tags, and webpage structure tailored for Sri Lankan GCE O/L Tamil Medium students.',
     grade: 11,
     unitId: 'g11-u5',
     unitNumber: 5,
@@ -234,13 +289,14 @@ export const INITIAL_LESSONS = [
     youtubeUrl: 'https://youtu.be/lSRHcWDHSPg',
     youtubeVideoId: 'lSRHcWDHSPg',
     thumbnail: './images/g11u5.jpg',
+    duration: null,
     published: true,
   },
   {
     id: 'lesson-ol-revision-intro',
     title: '2026 Revision + Paper Class – Intro Session',
     description:
-      'Overview of the 2026 GCE O/L ICT Revision & Paper Class structure, exam strategy, and study roadmap.',
+      'Overview of the 2026 GCE O/L ICT Revision & Paper Class structure, exam answer strategy, and study roadmap for achieving an "A" grade.',
     grade: 11,
     unitId: 'g11-u1',
     unitNumber: 0,
@@ -249,6 +305,7 @@ export const INITIAL_LESSONS = [
     youtubeUrl: 'https://youtu.be/oUjb4Wezl30',
     youtubeVideoId: 'oUjb4Wezl30',
     thumbnail: './images/paperclass.png',
+    duration: null,
     published: true,
   },
 ];
@@ -258,6 +315,16 @@ export const INITIAL_LESSONS = [
  * or published through the Admin Dashboard (no fabricated PDF files).
  */
 export const INITIAL_TUTORIALS = [];
+
+export const PAST_PAPER_CATEGORIES = [
+  { id: 'all', label: 'All Categories', icon: 'fa-layer-group' },
+  { id: 'g10-practice', label: 'Grade 10 Practice Papers', icon: 'fa-file-pen' },
+  { id: 'g11-practice', label: 'Grade 11 Practice Papers', icon: 'fa-file-pen' },
+  { id: 'ol-past', label: 'GCE O/L Past Papers', icon: 'fa-file-lines' },
+  { id: 'model', label: 'Model Papers', icon: 'fa-file-circle-check' },
+  { id: 'marking', label: 'Marking Schemes', icon: 'fa-clipboard-check' },
+];
+
 export const INITIAL_PAST_PAPERS = [];
 
 /**
@@ -269,6 +336,7 @@ export const INITIAL_BOOKS = [
     name: 'Grade 10 ICT Notes Book',
     subtitle: 'ICT Grade 10 – Complete Short Notes Book (Tamil Medium)',
     grade: 'Grade 10',
+    gradeNumber: 10,
     priceLkr: 2500,
     available: true,
     badge: 'New Edition',
@@ -289,12 +357,13 @@ export const INITIAL_BOOKS = [
     name: 'Grade 11 ICT Notes Book',
     subtitle: 'ICT Grade 11 – Complete Short Notes Book (Tamil Medium)',
     grade: 'Grade 11',
+    gradeNumber: 11,
     priceLkr: 2500,
     available: true,
     badge: 'New Edition',
     coverImage: './images/g11book.jpg',
     description:
-      'All 06 units of the Grade 11 GCE O/L ICT syllabus—including Pascal Programming, SDLC, and HTML—crafted into structured Tamil Medium short notes.',
+      'All 06 units of the Grade 11 GCE O/L ICT syllabus—including Pascal Programming, SDLC, Multimedia Applications, and HTML—crafted into structured Tamil Medium short notes.',
     tamilSummary:
       'தரம் 11 பாடப்பரப்பிலுள்ள 06 அலகுகளையும் Short Notes ஆக மாற்றி இந்த புத்தகம் வடிவமைக்கப்பட்டுள்ளது.',
     features: [
@@ -340,3 +409,33 @@ export const FEATURE_CARDS = [
     cta: 'Visit Bookstore',
   },
 ];
+
+/* ---------- Shared Query Helpers (Single Source of Truth) ---------- */
+
+export function getCourseByGrade(grade) {
+  return COURSES.find((c) => c.grade === Number(grade)) || null;
+}
+
+export function getAllUnits() {
+  return COURSES.flatMap((c) => c.units);
+}
+
+export function getUnitById(unitId) {
+  return getAllUnits().find((u) => u.id === unitId) || null;
+}
+
+export function getLessonsForUnit(unitId) {
+  return INITIAL_LESSONS.filter((l) => l.published && l.unitId === unitId);
+}
+
+export function getTutorialsForUnit(unitId) {
+  return INITIAL_TUTORIALS.filter((t) => t.published && t.unitId === unitId);
+}
+
+export function getLessonById(lessonId) {
+  return INITIAL_LESSONS.find((l) => l.published && l.id === lessonId) || null;
+}
+
+export function getBookById(bookId) {
+  return INITIAL_BOOKS.find((b) => b.id === bookId) || null;
+}

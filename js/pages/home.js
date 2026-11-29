@@ -1,5 +1,5 @@
 /**
- * Phase 01 — Home Page
+ * Home Page (Phase 01 Foundation + Phase 02 Route Integration)
  * Hero, Feature Cards, Grade Selection, Latest Lessons, Latest Tutorials, Featured Books, Live Schedule
  */
 
@@ -12,45 +12,9 @@ import {
   INITIAL_TUTORIALS,
 } from '../data/siteData.js';
 import { renderHeroIllustration } from '../components/heroIllustration.js';
-import { formatLkr, getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '../utils/media.js';
+import { openBookOrderModal } from '../components/bookOrderModal.js';
+import { formatLkr, getYouTubeThumbnailUrl } from '../utils/media.js';
 import { closeModal, escapeHtml, openModal, showToast } from '../utils/ui.js';
-
-function openLessonPreviewModal(lesson) {
-  const embedUrl = getYouTubeEmbedUrl(lesson.youtubeVideoId || lesson.youtubeUrl);
-  if (!embedUrl) {
-    showToast('Invalid YouTube video URL.', 'error');
-    return;
-  }
-
-  openModal({
-    title: lesson.title,
-    size: 'lg',
-    bodyHtml: `
-      <div class="embed-16x9">
-        <iframe
-          src="${embedUrl}"
-          title="${escapeHtml(lesson.title)}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          loading="lazy"
-        ></iframe>
-      </div>
-      <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-        <span class="badge badge-navy">Grade ${lesson.grade} ICT</span>
-        <span class="badge badge-soft">${escapeHtml(lesson.unitName)}</span>
-      </div>
-      <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--iwa-text-secondary);">
-        ${escapeHtml(lesson.description)}
-      </p>
-    `,
-    footerHtml: `
-      <a href="${escapeHtml(lesson.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-        <i class="fa-brands fa-youtube"></i> Open on YouTube
-      </a>
-      <button type="button" class="btn btn-primary btn-sm" data-modal-close>Close</button>
-    `,
-  });
-}
 
 export function openEnrollModal(contextLabel = 'Zoom Live Class') {
   openModal({
@@ -179,10 +143,10 @@ export function renderHomePage() {
         </div>
 
         <div class="course-card__actions">
-          <a href="#/syllabus?grade=${course.grade}" class="btn btn-primary">
+          <a href="#/syllabus/grade-${course.grade}" class="btn btn-primary">
             <i class="fa-solid fa-list-check"></i> View Syllabus
           </a>
-          <a href="#/lessons?grade=${course.grade}" class="btn btn-outline">
+          <a href="#/lessons/grade-${course.grade}" class="btn btn-outline">
             <i class="fa-solid fa-circle-play"></i> Explore Lessons
           </a>
         </div>
@@ -197,16 +161,15 @@ export function renderHomePage() {
         <div class="lesson-card__thumb">
           <img src="${escapeHtml(thumb)}" alt="${escapeHtml(lesson.title)}" loading="lazy" />
           <span class="badge badge-navy lesson-card__badge">Grade ${lesson.grade}</span>
-          <button
-            type="button"
+          <a
+            href="#/lesson/${escapeHtml(lesson.id)}"
             class="lesson-card__play"
-            data-play-lesson="${escapeHtml(lesson.id)}"
-            aria-label="Play ${escapeHtml(lesson.title)}"
+            aria-label="Watch ${escapeHtml(lesson.title)}"
           >
             <span class="lesson-card__play-circle">
               <i class="fa-solid fa-play" style="margin-left:2px;"></i>
             </span>
-          </button>
+          </a>
         </div>
         <div class="lesson-card__body">
           <div class="lesson-card__meta">
@@ -215,9 +178,9 @@ export function renderHomePage() {
           <h3 class="lesson-card__title">${escapeHtml(lesson.title)}</h3>
           <p class="lesson-card__desc">${escapeHtml(lesson.description)}</p>
           <div class="lesson-card__footer">
-            <button type="button" class="btn btn-primary btn-sm" data-play-lesson="${escapeHtml(lesson.id)}">
+            <a href="#/lesson/${escapeHtml(lesson.id)}" class="btn btn-primary btn-sm">
               <i class="fa-solid fa-play"></i> Watch Lesson
-            </button>
+            </a>
             <a href="${escapeHtml(lesson.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
               <i class="fa-brands fa-youtube" style="color:#DC2626;"></i> YouTube
             </a>
@@ -264,8 +227,8 @@ export function renderHomePage() {
           </div>
           <div class="book-card__actions">
             <a href="#/books/${escapeHtml(book.id)}" class="btn btn-outline btn-sm">View Details</a>
-            <button type="button" class="btn btn-accent btn-sm" data-enroll-trigger="${escapeHtml(book.name)}">
-              <i class="fa-solid fa-bag-shopping"></i> Order Now
+            <button type="button" class="btn btn-accent btn-sm" data-home-order-book="${escapeHtml(book.id)}">
+              <i class="fa-brands fa-whatsapp"></i> Order Now
             </button>
           </div>
         </div>
@@ -337,7 +300,7 @@ export function renderHomePage() {
     <section class="section">
       <div class="container">
         <div class="section-header section-header--center">
-          <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Everything You Need</span>
+          <span class="eyebrow"><i class="fa-solid fa-star"></i> Everything You Need</span>
           <h2 class="section-title">One Digital Academy for O/L ICT Success</h2>
           <p class="section-subtitle">
             Structured video lessons, PDF tutorials, past papers, and printed notes designed around the Sri Lankan GCE O/L ICT curriculum.
@@ -485,11 +448,10 @@ export function renderHomePage() {
 }
 
 export function bindHomePageEvents(container) {
-  container.querySelectorAll('[data-play-lesson]').forEach((btn) => {
+  container.querySelectorAll('[data-home-order-book]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const id = btn.getAttribute('data-play-lesson');
-      const lesson = INITIAL_LESSONS.find((l) => l.id === id);
-      if (lesson) openLessonPreviewModal(lesson);
+      const book = INITIAL_BOOKS.find((b) => b.id === btn.getAttribute('data-home-order-book'));
+      if (book) openBookOrderModal(book, 1);
     });
   });
 
