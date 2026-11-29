@@ -131,8 +131,17 @@ a {
   font-size: clamp(0.95rem, 1.35vw, 1.15rem);
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--blue);
-  text-shadow: 0 0 18px rgba(30, 136, 249, 0.65);
+  color: var(--bg-black);
+  background: none;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  padding: 0;
+  text-shadow:
+    0 0 2px var(--blue),
+    0 0 5px var(--blue),
+    0 0 11px var(--blue),
+    0 0 20px rgba(30, 136, 249, 0.85);
   margin-bottom: 0.55rem;
   line-height: 1.2;
 }
@@ -169,11 +178,13 @@ a {
 .tamil-desc {
   margin-top: clamp(1rem, 2vh, 1.45rem);
   font-family: var(--font-ta);
-  font-size: clamp(0.98rem, 1.3vw, 1.15rem);
+  font-size: clamp(1rem, 1.32vw, 1.16rem);
   font-weight: 500;
-  line-height: 1.75;
-  color: var(--text-muted);
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.88);
   max-width: 560px;
+  text-wrap: pretty;
 }
 
 /* Fun Motivational Line (Between Tamil Description and Grade Cards) */
@@ -213,14 +224,17 @@ a {
   background: rgba(30, 136, 249, 0.07);
   border: 1.5px solid var(--blue);
   box-shadow: 0 0 0 1px rgba(30, 136, 249, 0.14), 0 10px 26px rgba(30, 136, 249, 0.12);
-  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 220ms ease,
+              box-shadow 240ms ease,
+              border-color 220ms ease;
 }
 
 .course-card:hover {
-  transform: translateY(-3px);
-  background: rgba(30, 136, 249, 0.15);
+  transform: translateY(-4px);
+  background: rgba(30, 136, 249, 0.16);
   border-color: var(--blue-light);
-  box-shadow: 0 14px 32px rgba(30, 136, 249, 0.28);
+  box-shadow: 0 16px 34px rgba(30, 136, 249, 0.3), 0 0 0 1px rgba(85, 166, 255, 0.25);
 }
 
 .course-card__icon {
@@ -235,6 +249,15 @@ a {
   justify-content: center;
   font-size: 1.25rem;
   flex-shrink: 0;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              background-color 220ms ease,
+              border-color 220ms ease;
+}
+
+.course-card:hover .course-card__icon {
+  transform: scale(1.06);
+  background: rgba(30, 136, 249, 0.32);
+  border-color: var(--blue-light);
 }
 
 .course-card__grade {
@@ -264,11 +287,13 @@ a {
 }
 
 .btn-youtube {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.85rem;
-  padding: 1.08rem 2.2rem;
+  padding: 1.08rem 2.25rem;
   border-radius: 12px;
   background-color: var(--yt-red);
   color: var(--white);
@@ -277,24 +302,41 @@ a {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow: 0 10px 28px rgba(255, 0, 0, 0.42);
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
               background-color 200ms ease,
-              box-shadow 220ms ease;
+              box-shadow 240ms ease;
+}
+
+.btn-youtube::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  transition: left 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
 }
 
 .btn-youtube i {
   font-size: 1.4rem;
-  transition: transform 220ms ease;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .btn-youtube:hover {
   background-color: var(--yt-red-hover);
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 36px rgba(255, 0, 0, 0.58);
+  box-shadow: 0 16px 38px rgba(255, 0, 0, 0.56);
+}
+
+.btn-youtube:hover::after {
+  left: 140%;
 }
 
 .btn-youtube:hover i {
-  transform: scale(1.1);
+  transform: translateX(2px) scale(1.1);
 }
 
 .btn-youtube:active {
@@ -349,6 +391,14 @@ a {
     0 12px 28px rgba(0, 0, 0, 0.6),
     0 0 0 4px rgba(30, 136, 249, 0.15);
   flex-shrink: 0;
+  transition: border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.brand-showcase:hover .educator-card__frame {
+  border-color: var(--blue-light);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.65),
+    0 0 0 4px rgba(30, 136, 249, 0.24);
 }
 
 .educator-card__photo {
@@ -363,14 +413,14 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.36rem;
   width: 100%;
 }
 
 .educator-card__name {
-  font-size: clamp(1.28rem, 1.55vw, 1.48rem);
+  font-size: clamp(1.32rem, 1.6vw, 1.52rem);
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--white);
   line-height: 1.2;
 }
@@ -380,33 +430,39 @@ a {
   align-items: flex-start;
   justify-content: center;
   gap: 0.45rem;
-  font-size: clamp(0.86rem, 1vw, 0.95rem);
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.45;
+  font-size: clamp(0.86rem, 1vw, 0.96rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.48;
   max-width: 420px;
+}
+
+.educator-card__degree strong {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
 }
 
 .educator-card__degree i {
   color: var(--blue);
   font-size: 0.95rem;
-  margin-top: 0.2rem;
+  margin-top: 0.22rem;
   flex-shrink: 0;
 }
 
 .educator-card__university {
   font-size: clamp(0.82rem, 0.95vw, 0.9rem);
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.68);
-  letter-spacing: 0.015em;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
 }
 
 .educator-card__phone {
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.25rem;
+  gap: 0.52rem;
+  padding: 0.52rem 1.3rem;
   border-radius: 999px;
   background: rgba(30, 136, 249, 0.16);
   border: 1.5px solid rgba(30, 136, 249, 0.62);
@@ -415,19 +471,30 @@ a {
   font-weight: 700;
   letter-spacing: 0.03em;
   box-shadow: 0 6px 18px rgba(30, 136, 249, 0.18);
-  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  transition: background-color 220ms ease,
+              border-color 220ms ease,
+              color 220ms ease,
+              transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 220ms ease;
 }
 
 .educator-card__phone i {
-  font-size: 0.86rem;
+  font-size: 0.92rem;
   color: var(--yellow);
+  transition: color 220ms ease, transform 220ms ease;
 }
 
 .educator-card__phone:hover {
-  background: rgba(30, 136, 249, 0.3);
-  border-color: var(--blue);
-  box-shadow: 0 10px 24px rgba(30, 136, 249, 0.32);
+  background: rgba(37, 211, 102, 0.16);
+  border-color: #25D366;
+  color: var(--white);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
   transform: translateY(-2px);
+}
+
+.educator-card__phone:hover i {
+  color: #25D366;
+  transform: scale(1.08);
 }
 
 /* Main Tagline Directly Below Phone Number (Single Occurrence) */
@@ -582,11 +649,24 @@ a {
 
   .main-stage {
     min-height: auto;
-    padding: 2rem 1.25rem 1.5rem;
+    padding: 2rem 1.25rem 1.6rem;
+  }
+
+  .hero-grid {
+    gap: 1.85rem;
   }
 
   .hero-heading {
     font-size: clamp(2.15rem, 9vw, 3rem);
+  }
+
+  .tamil-desc {
+    line-height: 1.8;
+  }
+
+  .hero-vibe {
+    width: fit-content;
+    max-width: 100%;
   }
 
   .course-cards {
@@ -595,7 +675,7 @@ a {
   }
 
   .course-card {
-    padding: 0.9rem 0.95rem;
+    padding: 0.95rem 1rem;
     gap: 0.75rem;
   }
 
@@ -616,7 +696,7 @@ a {
 
   .brand-showcase {
     max-width: 100%;
-    padding: 1.45rem 1.25rem;
+    padding: 1.5rem 1.25rem;
   }
 
   .educator-card__frame {
@@ -651,5 +731,14 @@ a {
 @media (max-width: 420px) {
   .course-cards {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
